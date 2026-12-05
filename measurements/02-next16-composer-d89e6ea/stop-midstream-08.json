@@ -1,0 +1,56 @@
+{
+  "environment": {
+    "gitSha": "d89e6eada8aa6732bcef0a42882a948de56f7757",
+    "date": "2026-12-05T16:18:20.768Z",
+    "node": "v24.20.0",
+    "chromium": "159.0.8154.6",
+    "os": {
+      "platform": "win32",
+      "version": "Windows 11 Pro",
+      "release": "10.0.26300",
+      "arch": "x64"
+    },
+    "cpu": {
+      "model": "13th Gen Intel(R) Core(TM) i7-13650HX",
+      "count": 20
+    },
+    "cpuThrottle": 4,
+    "acPowerEnsured": false,
+    "idleMachineEnsured": false
+  },
+  "scenario": {
+    "name": "stop-midstream",
+    "profile": "mixed",
+    "firstChunkMs": 200,
+    "tokensPerSecond": 60,
+    "tokensPerChunk": 4,
+    "totalTokens": 800,
+    "seed": 42,
+    "errorAfterChunks": null,
+    "abortAfterChunks": null,
+    "conversationId": "empty",
+    "typingText": "",
+    "typingIntervalMs": 100,
+    "stopAfterMs": 2000
+  },
+  "repetition": 8,
+  "correctness": {
+    "passed": true,
+    "state": true,
+    "typed": "",
+    "banner": false,
+    "displayedTextMatches": false,
+    "expectedCharacters": 3322,
+    "displayedCharacters": 509
+  },
+  "metrics": {
+    "firstTextMs": 292.19999999925494,
+    "displayedCharsPerSecond": 342.79228149829737,
+    "lastTextAfterServerMs": null,
+    "longTaskCount": 2,
+    "blockingMs": 50,
+    "framesAbove50Ms": 2,
+    "heapBytes": 10271532
+  },
+  "inputEvents": []
+}
