@@ -19,3 +19,4 @@ Compare each variant to that reference and to the preceding measured step.
 | Commit | Hypothesis | Measurement folder | Result |
 |---|---|---|---|
 | `478c2c4` | Post-merge operational reference | [optimization-reference](../measurements/03-optimization-reference-478c2c4/summary.md) | All correctness checks passed. AC connected. Exclusive machine use unconfirmed. |
+| `13cf27a` | Memoize unchanged chat messages | [memoized-messages](../measurements/04-memoized-messages-13cf27a/summary.md) | **Worse on primary metrics. Sequence stopped.** Correctness passed. AC connected. Exclusive machine use unconfirmed. See the [complete comparison](optimization-summary.md). |
