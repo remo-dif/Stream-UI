@@ -1,0 +1,153 @@
+{
+  "environment": {
+    "gitSha": "62414ea85cf71d7daf9d2e00665775af34f70ef6",
+    "date": "2026-12-05T15:00:34.760Z",
+    "node": "v24.20.0",
+    "chromium": "159.0.8154.6",
+    "os": {
+      "platform": "win32",
+      "version": "Windows 11 Pro",
+      "release": "10.0.26300",
+      "arch": "x64"
+    },
+    "cpu": {
+      "model": "13th Gen Intel(R) Core(TM) i7-13650HX",
+      "count": 20
+    },
+    "cpuThrottle": 4,
+    "acPowerEnsured": false,
+    "idleMachineEnsured": false
+  },
+  "scenario": {
+    "name": "type-while-streaming",
+    "profile": "mixed",
+    "firstChunkMs": 200,
+    "tokensPerSecond": 60,
+    "tokensPerChunk": 4,
+    "totalTokens": 800,
+    "seed": 42,
+    "errorAfterChunks": null,
+    "abortAfterChunks": null,
+    "conversationId": "empty",
+    "typingText": "abcdefghijklmnopqrst",
+    "typingIntervalMs": 100,
+    "stopAfterMs": null
+  },
+  "repetition": 15,
+  "correctness": {
+    "passed": true,
+    "state": true,
+    "typed": "abcdefghijklmnopqrst",
+    "banner": false,
+    "displayedTextMatches": true,
+    "expectedCharacters": 3322,
+    "displayedCharacters": 3322
+  },
+  "metrics": {
+    "firstTextMs": 290.80000000074506,
+    "displayedCharsPerSecond": 295.8389943116335,
+    "lastTextAfterServerMs": 177.5,
+    "longTaskCount": 65,
+    "blockingMs": 1029,
+    "framesAbove50Ms": 40,
+    "heapBytes": 11503820
+  },
+  "inputEvents": [
+    {
+      "inputDelayMs": 1,
+      "processingMs": 4.300000000745058,
+      "presentationDelayMs": 42.69999999925494,
+      "durationMs": 48
+    },
+    {
+      "inputDelayMs": 0.3999999985098839,
+      "processingMs": 3.800000000745058,
+      "presentationDelayMs": 43.80000000074506,
+      "durationMs": 48
+    },
+    {
+      "inputDelayMs": 0.4000000022351742,
+      "processingMs": 7.199999999254942,
+      "presentationDelayMs": 16.399999998509884,
+      "durationMs": 24
+    },
+    {
+      "inputDelayMs": 0.30000000074505806,
+      "processingMs": 7.100000001490116,
+      "presentationDelayMs": 8.599999997764826,
+      "durationMs": 16
+    },
+    {
+      "inputDelayMs": 0.4000000022351742,
+      "processingMs": 7,
+      "presentationDelayMs": 8.599999997764826,
+      "durationMs": 16
+    },
+    {
+      "inputDelayMs": 0.8000000007450581,
+      "processingMs": 8.100000001490116,
+      "presentationDelayMs": 7.099999997764826,
+      "durationMs": 16
+    },
+    {
+      "inputDelayMs": 0.3999999985098839,
+      "processingMs": 7.5,
+      "presentationDelayMs": 8.100000001490116,
+      "durationMs": 16
+    },
+    {
+      "inputDelayMs": 2.599999997764826,
+      "processingMs": 8,
+      "presentationDelayMs": 5.400000002235174,
+      "durationMs": 16
+    },
+    {
+      "inputDelayMs": 0.4000000022351742,
+      "processingMs": 16.399999998509884,
+      "presentationDelayMs": 7.199999999254942,
+      "durationMs": 24
+    },
+    {
+      "inputDelayMs": 1.5,
+      "processingMs": 29.899999998509884,
+      "presentationDelayMs": 8.600000001490116,
+      "durationMs": 40
+    },
+    {
+      "inputDelayMs": 0.5999999977648258,
+      "processingMs": 26.400000002235174,
+      "presentationDelayMs": 5,
+      "durationMs": 32
+    },
+    {
+      "inputDelayMs": 1,
+      "processingMs": 18.199999999254942,
+      "presentationDelayMs": 4.800000000745058,
+      "durationMs": 24
+    },
+    {
+      "inputDelayMs": 0.5,
+      "processingMs": 21.900000002235174,
+      "presentationDelayMs": 1.5999999977648258,
+      "durationMs": 24
+    },
+    {
+      "inputDelayMs": 0.30000000074505806,
+      "processingMs": 17.899999998509884,
+      "presentationDelayMs": 5.800000000745058,
+      "durationMs": 24
+    },
+    {
+      "inputDelayMs": 0.5999999977648258,
+      "processingMs": 24.900000002235174,
+      "presentationDelayMs": 14.5,
+      "durationMs": 40
+    },
+    {
+      "inputDelayMs": 0.4000000022351742,
+      "processingMs": 18.300000000745058,
+      "presentationDelayMs": 5.299999997019768,
+      "durationMs": 24
+    }
+  ]
+}

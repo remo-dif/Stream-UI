@@ -1,0 +1,177 @@
+{
+  "environment": {
+    "gitSha": "62414ea85cf71d7daf9d2e00665775af34f70ef6",
+    "date": "2026-12-05T14:39:43.156Z",
+    "node": "v24.20.0",
+    "chromium": "159.0.8154.6",
+    "os": {
+      "platform": "win32",
+      "version": "Windows 11 Pro",
+      "release": "10.0.26300",
+      "arch": "x64"
+    },
+    "cpu": {
+      "model": "13th Gen Intel(R) Core(TM) i7-13650HX",
+      "count": 20
+    },
+    "cpuThrottle": 4,
+    "acPowerEnsured": false,
+    "idleMachineEnsured": false
+  },
+  "scenario": {
+    "name": "type-while-streaming",
+    "profile": "mixed",
+    "firstChunkMs": 200,
+    "tokensPerSecond": 60,
+    "tokensPerChunk": 4,
+    "totalTokens": 800,
+    "seed": 42,
+    "errorAfterChunks": null,
+    "abortAfterChunks": null,
+    "conversationId": "empty",
+    "typingText": "abcdefghijklmnopqrst",
+    "typingIntervalMs": 100,
+    "stopAfterMs": null
+  },
+  "repetition": 1,
+  "correctness": {
+    "passed": true,
+    "state": true,
+    "typed": "abcdefghijklmnopqrst",
+    "banner": false,
+    "displayedTextMatches": true,
+    "expectedCharacters": 3322,
+    "displayedCharacters": 3322
+  },
+  "metrics": {
+    "firstTextMs": 286.5,
+    "displayedCharsPerSecond": 296.97850783848577,
+    "lastTextAfterServerMs": 131.699951171875,
+    "longTaskCount": 80,
+    "blockingMs": 1037,
+    "framesAbove50Ms": 47,
+    "heapBytes": 11478224
+  },
+  "inputEvents": [
+    {
+      "inputDelayMs": 1,
+      "processingMs": 3.699999999254942,
+      "presentationDelayMs": 59.30000000074506,
+      "durationMs": 64
+    },
+    {
+      "inputDelayMs": 0.40000000037252903,
+      "processingMs": 6.5,
+      "presentationDelayMs": 41.09999999962747,
+      "durationMs": 48
+    },
+    {
+      "inputDelayMs": 0.40000000037252903,
+      "processingMs": 8.199999999254942,
+      "presentationDelayMs": 7.400000000372529,
+      "durationMs": 16
+    },
+    {
+      "inputDelayMs": 0.5,
+      "processingMs": 8.900000000372529,
+      "presentationDelayMs": 6.599999999627471,
+      "durationMs": 16
+    },
+    {
+      "inputDelayMs": 0.40000000037252903,
+      "processingMs": 7.5,
+      "presentationDelayMs": 8.099999999627471,
+      "durationMs": 16
+    },
+    {
+      "inputDelayMs": 0.40000000037252903,
+      "processingMs": 6.699999999254942,
+      "presentationDelayMs": 8.900000000372529,
+      "durationMs": 16
+    },
+    {
+      "inputDelayMs": 0.40000000037252903,
+      "processingMs": 8.199999999254942,
+      "presentationDelayMs": 7.400000000372529,
+      "durationMs": 16
+    },
+    {
+      "inputDelayMs": 0.6000000014901161,
+      "processingMs": 5.5,
+      "presentationDelayMs": 9.899999998509884,
+      "durationMs": 16
+    },
+    {
+      "inputDelayMs": 0.40000000037252903,
+      "processingMs": 6.700000001117587,
+      "presentationDelayMs": 8.899999998509884,
+      "durationMs": 16
+    },
+    {
+      "inputDelayMs": 0.599999999627471,
+      "processingMs": 8.100000001490116,
+      "presentationDelayMs": 7.299999998882413,
+      "durationMs": 16
+    },
+    {
+      "inputDelayMs": 0.6000000014901161,
+      "processingMs": 7.099999999627471,
+      "presentationDelayMs": 8.299999998882413,
+      "durationMs": 16
+    },
+    {
+      "inputDelayMs": 0.599999999627471,
+      "processingMs": 12,
+      "presentationDelayMs": 3.400000000372529,
+      "durationMs": 16
+    },
+    {
+      "inputDelayMs": 0.40000000037252903,
+      "processingMs": 20.399999998509884,
+      "presentationDelayMs": 3.200000001117587,
+      "durationMs": 24
+    },
+    {
+      "inputDelayMs": 0.40000000037252903,
+      "processingMs": 18.59999999962747,
+      "presentationDelayMs": 5,
+      "durationMs": 24
+    },
+    {
+      "inputDelayMs": 0.40000000037252903,
+      "processingMs": 16.5,
+      "presentationDelayMs": 7.099999999627471,
+      "durationMs": 24
+    },
+    {
+      "inputDelayMs": 0.2000000011175871,
+      "processingMs": 16.899999998509884,
+      "presentationDelayMs": 6.900000000372529,
+      "durationMs": 24
+    },
+    {
+      "inputDelayMs": 0.5,
+      "processingMs": 15.400000000372529,
+      "presentationDelayMs": 8.099999999627471,
+      "durationMs": 24
+    },
+    {
+      "inputDelayMs": 0.599999999627471,
+      "processingMs": 17,
+      "presentationDelayMs": 6.400000000372529,
+      "durationMs": 24
+    },
+    {
+      "inputDelayMs": 0.40000000037252903,
+      "processingMs": 12.300000000745058,
+      "presentationDelayMs": 3.299999998882413,
+      "durationMs": 16
+    },
+    {
+      "inputDelayMs": 0.30000000074505806,
+      "processingMs": 26.5,
+      "presentationDelayMs": 5.199999999254942,
+      "durationMs": 32
+    }
+  ]
+}
