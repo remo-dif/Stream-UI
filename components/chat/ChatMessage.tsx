@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
@@ -39,7 +39,7 @@ interface ChatMessageProps {
  * @param {TokenUsageMetadata} tokenUsage - Metadata about tokens consumed by this message.
  * @param {() => void} onRegenerate - Callback to trigger a regeneration of this message.
  */
-export function ChatMessage({
+export const ChatMessage = memo(function ChatMessage({
   message,
   isLast,
   isStreaming,
@@ -175,4 +175,4 @@ export function ChatMessage({
       </div>
     </div>
   );
-}
+});
