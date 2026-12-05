@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useEffect, KeyboardEvent } from "react";
-import { Send, Square, Paperclip, Sparkles } from "lucide-react";
+import { useId, useRef, useEffect, KeyboardEvent } from "react";
+import { Send, Square } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ChatInputProps {
@@ -44,6 +44,8 @@ export function ChatInput({
   onStop,
 }: ChatInputProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const inputId = useId();
+  const hintId = useId();
 
   // Auto-resize textarea height based on content
   useEffect(() => {
@@ -55,20 +57,13 @@ export function ChatInput({
 
   // Handle submission on Enter (without Shift)
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       if (!isLoading && input.trim() && !isDisabled) {
-        onSubmit(e as unknown as React.FormEvent);
+        e.currentTarget.form?.requestSubmit();
       }
     }
   };
-
-  const placeholders = [
-    "Ask anything… (Shift+Enter for newline)",
-    "What would you like to know?",
-    "Start a conversation…",
-  ];
-  const placeholder = placeholders[0];
 
   return (
     <div className="border-t border-border bg-background/80 backdrop-blur-sm p-4">
@@ -79,6 +74,9 @@ export function ChatInput({
       )}
 
       <form onSubmit={onSubmit} className="relative">
+        <label htmlFor={inputId} className="mb-1.5 block text-sm font-medium">
+          Message
+        </label>
         <div
           className={cn(
             "flex items-end gap-2 rounded-2xl border bg-card px-3 py-2 shadow-sm transition-colors",
@@ -87,23 +85,14 @@ export function ChatInput({
               : "border-border focus-within:border-primary/50 focus-within:shadow-md focus-within:shadow-primary/5",
           )}
         >
-          {/* Paperclip placeholder */}
-          <button
-            type="button"
-            disabled
-            className="p-1.5 text-muted-foreground/40 cursor-not-allowed mb-0.5"
-            title="File upload (coming soon)"
-          >
-            <Paperclip className="w-4 h-4" />
-          </button>
-
           {/* Textarea */}
           <textarea
+            id={inputId}
+            aria-describedby={hintId}
             ref={textareaRef}
             value={input}
             onChange={(e) => onInputChange(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder={placeholder}
             disabled={isDisabled}
             rows={1}
             className="flex-1 resize-none bg-transparent text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none min-h-[36px] max-h-[180px] py-2 leading-relaxed"
@@ -116,6 +105,7 @@ export function ChatInput({
               onClick={onStop}
               className="p-2 rounded-xl bg-destructive/10 hover:bg-destructive/20 text-destructive transition-colors mb-0.5 shrink-0"
               title="Stop generation"
+              aria-label="Stop generation"
             >
               <Square className="w-4 h-4" />
             </button>
@@ -130,6 +120,7 @@ export function ChatInput({
                   : "bg-muted text-muted-foreground cursor-not-allowed",
               )}
               title="Send (Enter)"
+              aria-label="Send message"
             >
               <Send className="w-4 h-4" />
             </button>
@@ -138,11 +129,10 @@ export function ChatInput({
 
         {/* Hint */}
         <div className="flex items-center justify-between mt-1.5 px-1">
-          <div className="flex items-center gap-1 text-xs text-muted-foreground/40">
-            <Sparkles className="w-3 h-3" />
-            <span>Powered by Claude via Stream-API</span>
-          </div>
-          <span className="text-xs text-muted-foreground/30">
+          <p id={hintId} className="text-xs text-muted-foreground">
+            Enter to send, Shift+Enter for a new line.
+          </p>
+          <span className="shrink-0 pl-2 text-xs text-muted-foreground">
             {input.length > 0 && `${input.length} chars`}
           </span>
         </div>
