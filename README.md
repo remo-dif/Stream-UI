@@ -169,3 +169,7 @@ The app is aligned with the current backend routes and contracts for:
 - settings
 
 Live AI replies still depend on the backend having a valid funded provider key configured.
+
+## License
+
+TODO: The repository owner will decide on a license.

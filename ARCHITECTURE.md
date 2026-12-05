@@ -72,9 +72,9 @@
 - **Co-location**: Each feature owns its `page.tsx`, `layout.tsx`, and `loading.tsx` in a single directory. No barrel-file hell.
 - **Server Components**: Static shells render instantly on CDN edge; interactive chat islands hydrate lazily.
 
-### Why AI SDK v5 (`@ai-sdk/react`)
+### AI SDK transport
 
-AI SDK v5 introduced a **transport abstraction** that decouples the hook from any specific endpoint format. The `useChat` hook no longer owns the `input` state — this is intentional: you control the input lifecycle, which enables features like:
+The frontend declares `ai` v6 and `@ai-sdk/react` v3. The transport abstraction decouples the hook from the endpoint format. The application controls the input lifecycle, which enables features like:
 
 - Editing messages in place (`sendMessage({ messageId })`)
 - Multi-modal inputs (files alongside text)
@@ -99,7 +99,7 @@ transport: {
 ### Why Zustand over React Context
 
 - Zero re-renders outside of subscribed components
-- `persist` middleware syncs `token` to `localStorage` for page refresh
+- The token lives in memory and is hydrated from the Supabase session on page refresh
 - Immer-compatible for complex state mutations (future: conversation cache)
 
 ### State layers
@@ -107,7 +107,7 @@ transport: {
 | Layer | Tool | Scope |
 |---|---|---|
 | Server state | Native `fetch` + `useEffect` | API data (conversations, usage logs) |
-| Auth | Zustand + Supabase listener | Global, persisted |
+| Auth | Zustand + Supabase listener | Global, in memory |
 | Chat messages | `useChat` internal state | Per-conversation |
 | Optimistic UI | Local component state | Jobs page |
 | Theme | `next-themes` | Global, persisted |
@@ -121,12 +121,9 @@ transport: {
 ```
 useChat (browser)
   → POST /api/chat (Next.js route handler)
-    → fetch /chat/conversations/:id/stream (NestJS)
-      → Anthropic streaming SDK
-        → Server-Sent Events chunks
-      ← NestJS pipes Anthropic stream → SSE
-    ← Next.js pipes SSE response body
-  ← useChat parses SSE via AI SDK stream protocol
+    → POST /api/v1/chat/conversations/:id/messages (NestJS)
+    ← Next.js converts backend SSE text events to a plain text stream
+  ← TextStreamChatTransport delivers text chunks to useChat
     → React state updates (messages[])
       → ChatMessage re-renders with streamed text
 ```
@@ -135,20 +132,16 @@ useChat (browser)
 
 The NestJS server is not directly exposed to the browser (it sits behind Nginx in production). The Next.js `/api/chat` route:
 
-1. Validates the session exists
-2. Injects the `Authorization` header
+1. Checks that the request includes an authorization header
+2. Forwards the `Authorization` header to the backend
 3. Translates NestJS HTTP errors (429, 402) into structured responses the UI can act on
-4. Sets `Cache-Control: no-cache` and `X-Accel-Buffering: no` to prevent Nginx/Vercel from buffering the stream
+4. Sets `Cache-Control: no-cache`
 
 ### Stream protocol compatibility
 
-NestJS streams Anthropic responses as `text/event-stream`. AI SDK v5 consumes a response stream and expects chunks in its own [UI stream protocol](https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol).
+The frontend proxy expects `text/event-stream` with `data: {"text":"…"}` messages and accepts a `data: [DONE]` marker. It sends decoded text to the browser.
 
-To bridge this without running the full AI SDK Core on the backend, there are two options:
-
-**Option A (current):** NestJS emits raw Anthropic SSE and we rely on AI SDK's `readUIMessageStream` to parse compatible data parts.
-
-**Option B (recommended for production):** Install `ai` package on NestJS and use `pipeUIMessageStreamToResponse` to emit the correct protocol with token-usage metadata injected as `data` parts:
+An alternative design could use the AI SDK UI stream protocol with token-usage metadata:
 
 ```ts
 // NestJS chat.service.ts (recommended addition)
@@ -318,25 +311,25 @@ breaker.fallback(() => ({
 
 ### Frontend
 
-| Technique | Implementation | Impact |
+| Technique | Approach to evaluate | Evidence |
 |---|---|---|
-| Streaming UI | `useChat` status-based rendering | Perceived latency -70% |
-| Virtual scrolling | Add `react-virtual` for 1000+ messages | Memory -60% |
-| Code splitting | Next.js per-route chunks | Initial JS -40% |
-| Optimistic updates | Jobs submitted before API confirms | Instant feedback |
-| Debounced re-renders | `experimental_throttle` in `useChat` | CPU -30% during streaming |
-| Memoised message list | `React.memo` on `ChatMessage` | Re-renders -80% |
+| Streaming UI | `useChat` status-based rendering | Hypothesis, not measured |
+| Virtual scrolling | Add `react-virtual` for long histories | Hypothesis, not measured |
+| Code splitting | Next.js per-route chunks | Hypothesis, not measured |
+| Optimistic updates | Jobs submitted before API confirms | Hypothesis, not measured |
+| Debounced re-renders | `experimental_throttle` in `useChat` | Hypothesis, not measured |
+| Memoised message list | `React.memo` on `ChatMessage` | Hypothesis, not measured |
 
 ### Backend
 
-| Technique | Implementation | Impact |
+| Technique | Approach to evaluate | Evidence |
 |---|---|---|
-| Redis token counters | `INCR` instead of DB write | 100x faster quota checks |
-| Connection pooling | TypeORM pool size 10 | 5x throughput |
-| Keep-alive | Anthropic SDK persistent HTTP agent | -200ms per request |
-| Prompt caching | System prompt cache key | -90% cost on cached tokens |
-| Read replicas | Usage/analytics queries to replica | API latency -40ms |
-| Response compression | Nginx gzip (non-SSE routes) | Bandwidth -70% |
+| Redis token counters | `INCR` instead of DB write | Hypothesis, not measured |
+| Connection pooling | TypeORM pool sizing | Hypothesis, not measured |
+| Keep-alive | Provider SDK persistent HTTP agent | Hypothesis, not measured |
+| Prompt caching | System prompt cache key | Hypothesis, not measured |
+| Read replicas | Usage/analytics queries to replica | Hypothesis, not measured |
+| Response compression | Nginx gzip (non-SSE routes) | Hypothesis, not measured |
 
 ### Measuring performance
 
