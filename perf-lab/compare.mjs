@@ -15,7 +15,7 @@ for (const name of new Set([...a.keys(), ...b.keys()])) {
     const x = first[key];
     const y = second[key];
     const higherIsBetter = key === "displayedCharsPerSecond";
-    const better = higherIsBetter ? y.min > x?.max : y.max < x?.min;
+    const better = x && y && (higherIsBetter ? y.min > x.max : y.max < x.min);
     const result = !correct ? "blocked (failed correctness)"
       : !x || !y || x.count !== leftRows.length || y.count !== rightRows.length ? "unavailable"
       : x.max < y.min || y.max < x.min ? better ? "clear improvement" : "worse" : "inconclusive";
