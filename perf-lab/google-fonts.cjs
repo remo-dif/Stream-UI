@@ -3,7 +3,7 @@ const path = require("node:path");
 
 const directory = path.dirname(require.resolve("next/package.json"));
 const fontPath = (file) => {
-  const absolute = path.join(directory, "dist/client/components/react-dev-overlay/font", file);
+  const absolute = path.join(directory, "dist/next-devtools/server/font", file);
   return absolute.replace(/\\/g, "/").replace(/^[A-Za-z]:/, "");
 };
 

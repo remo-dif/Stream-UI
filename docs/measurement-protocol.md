@@ -7,7 +7,9 @@ these conditions, set `PERF_LAB_AC_CONFIRMED=1` and
 `PERF_LAB_IDLE_CONFIRMED=1` in the measurement shell. An unset flag records
 that the corresponding condition could not be ensured.
 
-The runner uses `next build` and `next start` with telemetry disabled. The
+The runner uses `next build --webpack` and `next start` with telemetry
+disabled. The explicit webpack option keeps the build tooling comparable to
+the tagged Next.js 15 baseline. The
 build uses the Geist Latin fonts shipped with the pinned Next package so it
 can run offline. The mock uses deterministic, whitespace-delimited units
 instead of model tokenizer IDs. Each scenario runs fifteen times in a fresh
@@ -36,8 +38,10 @@ frontend run on loopback, and Chromium blocks requests outside those origins.
 - Correctness compares whitespace-normalized rendered Markdown text, checks
   for the expected error or stop state, and verifies the typed value. Failed
   repetitions are preserved and excluded from metric summaries.
-- Bundle sizes sum deduplicated route and layout JavaScript files from the
-  production manifests. Gzip sizes are compressed file by file.
+- Bundle sizes sum deduplicated JavaScript script sources in initial route
+  HTML. Gzip sizes are compressed file by file. The tagged Next.js 15 run used
+  the route and layout build manifests, so bundle totals from the two
+  collection methods are not directly comparable.
 
 These are laboratory measurements on a single machine with a mock backend.
 They do not estimate real provider latency. Compare both baseline folders

@@ -13,7 +13,7 @@ This app provides:
 
 ## Stack
 
-- Next.js 15 App Router
+- Next.js 16 App Router
 - React 19
 - TypeScript
 - Tailwind CSS

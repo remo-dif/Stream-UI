@@ -36,5 +36,6 @@ build time. The auth hook then seeds an in-memory lab session without creating
 a Supabase client. Middleware permits local chat navigation in lab mode.
 Bind the lab application and mock to loopback.
 
-Application files touched for lab auth are `next.config.ts`, `middleware.ts`,
+Application files touched for lab auth are `next.config.ts`, `proxy.ts`
+(named `middleware.ts` at the baseline tag),
 `hooks/useAuth.ts`, and the new `lib/perf-lab-auth.ts`.

@@ -26,7 +26,7 @@ function next(command, args = []) {
 }
 
 export async function build() {
-  const [code] = await once(next("build"), "exit");
+  const [code] = await once(next("build", ["--webpack"]), "exit");
   if (code !== 0) throw new Error("Production build failed");
 }
 
@@ -110,14 +110,14 @@ function installObservers(historyCount) {
   };
 }
 
-export async function runScenario(browser, scenario, expectedHtml) {
+export async function runScenario(browser, scenario, expectedHtml, { width = 1280, keyboard = false } = {}) {
   const response = await fetch(backend + "/lab/scenario", {
     method: "POST",
     body: JSON.stringify(scenario),
   });
   if (!response.ok) throw new Error(await response.text());
   const { text } = await response.json();
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: "block" });
+  const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: "block" });
   try {
     await context.route("**/*", (route) => {
       const url = new URL(route.request().url());
@@ -131,12 +131,13 @@ export async function runScenario(browser, scenario, expectedHtml) {
     const historyCount = scenario.conversationId === "history" ? 50 : 0;
     if (historyCount) await page.waitForFunction(() => document.querySelectorAll(".chat-prose").length === 50);
     else await page.getByText("How can I help you?", { exact: true }).waitFor();
-    const input = page.locator("textarea");
+    const input = page.getByRole("textbox", { name: "Message", exact: true });
     await input.fill("Run performance lab scenario");
     await page.evaluate(installObservers, historyCount);
-    const send = page.getByTitle("Send (Enter)", { exact: true });
-    const stop = page.getByTitle("Stop generation", { exact: true });
-    await send.click();
+    const send = page.getByRole("button", { name: "Send message", exact: true });
+    const stop = page.getByRole("button", { name: "Stop generation", exact: true });
+    if (keyboard) await input.press("Enter");
+    else await send.click();
     await stop.waitFor({ timeout: 5000 });
     if (scenario.typingText) {
       await input.pressSequentially(scenario.typingText, { delay: scenario.typingIntervalMs });

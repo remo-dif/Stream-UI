@@ -3,7 +3,7 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import os from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
-import { build, runScenario, scenarios, throttle, withLab } from "./browser.mjs";
+import { build, origin, runScenario, scenarios, throttle, withLab } from "./browser.mjs";
 import { expectedHtml } from "./markdown.mjs";
 import { summary } from "./results.mjs";
 
@@ -23,30 +23,33 @@ const folder = join("measurements", String(index).padStart(2, "0") + "-" + label
 await mkdir(folder);
 
 const jsonFile = async (name) => JSON.parse(await readFile(join(".next", name), "utf8"));
-const manifest = await jsonFile("app-build-manifest.json");
 const routeNames = await jsonFile("app-path-routes-manifest.json");
-const bundle = {};
-for (const [page, route] of Object.entries(routeNames)) {
-  if (page.endsWith("/route")) continue;
-  const layouts = ["/layout"];
-  const segments = page.split("/").slice(1, -1);
-  for (let count = 1; count <= segments.length; count++) layouts.push("/" + segments.slice(0, count).join("/") + "/layout");
-  const files = [...new Set([...layouts, page].flatMap((key) => manifest.pages[key] ?? []))]
-    .filter((name) => name.endsWith(".js"));
-  const assets = await Promise.all(files.map(async (name) => {
-    const buffer = await readFile(join(".next", name));
-    return { name, rawBytes: buffer.length, gzipBytes: gzipSync(buffer).length };
-  }));
-  bundle[route] = {
-    rawBytes: assets.reduce((sum, asset) => sum + asset.rawBytes, 0),
-    gzipBytes: assets.reduce((sum, asset) => sum + asset.gzipBytes, 0),
-    assets,
-  };
+async function writeBundle() {
+  const bundle = {};
+  for (const [page, route] of Object.entries(routeNames).sort()) {
+    if (page.endsWith("/route") || route === "/_global-error") continue;
+    const html = route === "/chat/[conversationId]"
+      ? await (await fetch(origin + "/chat/empty")).text()
+      : await readFile(join(".next", "server", "app", route === "/" ? "index.html" : route.slice(1) + ".html"), "utf8");
+    const files = [...new Set([...html.matchAll(/<script\b[^>]*\bsrc="\/_next\/(static\/[^"]+?\.js)"/g)]
+      .map((match) => decodeURIComponent(match[1])))].sort();
+    if (!files.length) throw new Error("No initial JS assets found for " + route);
+    const assets = await Promise.all(files.map(async (name) => {
+      const buffer = await readFile(join(".next", name));
+      return { name, rawBytes: buffer.length, gzipBytes: gzipSync(buffer).length };
+    }));
+    bundle[route] = {
+      rawBytes: assets.reduce((sum, asset) => sum + asset.rawBytes, 0),
+      gzipBytes: assets.reduce((sum, asset) => sum + asset.gzipBytes, 0),
+      assets,
+    };
+  }
+  await writeFile(join(folder, "bundle.json"), json({ gitSha, method: "initial HTML script sources", routes: bundle }));
 }
-await writeFile(join(folder, "bundle.json"), json({ gitSha, routes: bundle }));
 
 const rows = [];
 await withLab(async (browser) => {
+  await writeBundle();
   const environment = {
     gitSha, date: new Date().toISOString(), node: process.version, chromium: browser.version(),
     os: { platform: os.platform(), version: os.version(), release: os.release(), arch: os.arch() },
