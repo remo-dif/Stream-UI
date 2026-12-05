@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import { once } from "node:events";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -12,7 +13,7 @@ export const origin = "http://127.0.0.1:3001";
 const backend = "http://127.0.0.1:3000";
 export const throttle = 4;
 
-function next(command, args = []) {
+function next(command, args = [], labEnv = {}) {
   return spawn(process.execPath, [require.resolve("next/dist/bin/next"), command, ...args], {
     stdio: "inherit",
     env: {
@@ -21,6 +22,7 @@ function next(command, args = []) {
       NEXT_PUBLIC_API_URL: backend,
       NEXT_TELEMETRY_DISABLED: "1",
       NEXT_FONT_GOOGLE_MOCKED_RESPONSES: fileURLToPath(new URL("./google-fonts.cjs", import.meta.url)),
+      ...labEnv,
     },
   });
 }
@@ -30,26 +32,31 @@ export async function build() {
   if (code !== 0) throw new Error("Production build failed");
 }
 
-export async function withLab(callback) {
-  const mock = createMockServer(scenarios[0]);
+export async function withLab(callback, { headed = false } = {}) {
+  const secret = randomBytes(32).toString("hex");
+  const token = randomBytes(32).toString("hex");
+  const headers = { "x-perf-lab-secret": secret };
+  const mock = createMockServer(scenarios[0], { token });
   mock.listen(3000, "127.0.0.1");
   await once(mock, "listening");
   let app;
   let browser;
   try {
-    app = next("start", ["-H", "127.0.0.1", "-p", "3001"]);
+    app = next("start", ["-H", "127.0.0.1", "-p", "3001"], {
+      PERF_LAB_SECRET: secret, PERF_LAB_TOKEN: token,
+    });
     for (let attempt = 0; ; attempt++) {
       if (app.exitCode !== null || attempt >= 120) throw new Error("Production frontend failed to start");
       try {
-        const response = await fetch(origin + "/chat", { redirect: "manual" });
+        const response = await fetch(origin + "/chat", { headers, redirect: "manual" });
         if (response.ok) break;
       } catch {
         // The socket may not be listening yet.
       }
       await new Promise((resolve) => setTimeout(resolve, 250));
     }
-    browser = await chromium.launch();
-    return await callback(browser);
+    browser = await chromium.launch({ headless: !headed });
+    return await callback(browser, headers);
   } finally {
     await browser?.close();
     if (app && app.exitCode === null) app.kill();
@@ -110,7 +117,20 @@ function installObservers(historyCount) {
   };
 }
 
-export async function runScenario(browser, scenario, expectedHtml, { width = 1280, keyboard = false } = {}) {
+export async function restrictLabRequests(context, headers) {
+  await context.route("**/*", (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.origin === origin) {
+      const needsSecret = url.pathname === "/chat" || url.pathname.startsWith("/chat/") ||
+        url.pathname === "/api/perf-lab/session";
+      return needsSecret ? route.continue({ headers: { ...request.headers(), ...headers } }) : route.continue();
+    }
+    return url.origin === backend ? route.continue() : route.abort();
+  });
+}
+
+export async function runScenario(browser, scenario, expectedHtml, { headers, width = 1280, keyboard = false }) {
   const response = await fetch(backend + "/lab/scenario", {
     method: "POST",
     body: JSON.stringify(scenario),
@@ -119,10 +139,7 @@ export async function runScenario(browser, scenario, expectedHtml, { width = 128
   const { text } = await response.json();
   const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: "block" });
   try {
-    await context.route("**/*", (route) => {
-      const url = new URL(route.request().url());
-      return url.origin === origin || url.origin === backend ? route.continue() : route.abort();
-    });
+    await restrictLabRequests(context, headers);
     const page = await context.newPage();
     page.setDefaultTimeout(15000);
     const cdp = await context.newCDPSession(page);

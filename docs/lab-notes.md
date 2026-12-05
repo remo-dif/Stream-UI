@@ -32,10 +32,14 @@ checkout was absent, so the backend controller was not verified.
 ## Lab authentication
 
 Set `PERF_LAB=1` for both build and start. Next derives the browser flag at
-build time. The auth hook then seeds an in-memory lab session without creating
-a Supabase client. Middleware permits local chat navigation in lab mode.
-Bind the lab application and mock to loopback.
+build time. The runner binds the app and mock to loopback and generates a new
+secret and a separate mock bearer token on each start. The proxy checks the
+secret before allowing chat navigation. The client obtains its session from
+the server after a second secret check. The runner attaches the secret to
+local chat and session requests. The session endpoint does not cache its
+response. The production server rejects lab startup without both credentials.
 
 Application files touched for lab auth are `next.config.ts`, `proxy.ts`
 (named `middleware.ts` at the baseline tag),
-`hooks/useAuth.ts`, and the new `lib/perf-lab-auth.ts`.
+`hooks/useAuth.ts`, `lib/perf-lab-auth.ts`, and
+`app/api/perf-lab/session/route.ts`.

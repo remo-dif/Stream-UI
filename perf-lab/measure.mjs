@@ -24,12 +24,12 @@ await mkdir(folder);
 
 const jsonFile = async (name) => JSON.parse(await readFile(join(".next", name), "utf8"));
 const routeNames = await jsonFile("app-path-routes-manifest.json");
-async function writeBundle() {
+async function writeBundle(headers) {
   const bundle = {};
   for (const [page, route] of Object.entries(routeNames).sort()) {
     if (page.endsWith("/route") || route === "/_global-error") continue;
     const html = route === "/chat/[conversationId]"
-      ? await (await fetch(origin + "/chat/empty")).text()
+      ? await (await fetch(origin + "/chat/empty", { headers })).text()
       : await readFile(join(".next", "server", "app", route === "/" ? "index.html" : route.slice(1) + ".html"), "utf8");
     const files = [...new Set([...html.matchAll(/<script\b[^>]*\bsrc="\/_next\/(static\/[^"]+?\.js)"/g)]
       .map((match) => decodeURIComponent(match[1])))].sort();
@@ -48,8 +48,8 @@ async function writeBundle() {
 }
 
 const rows = [];
-await withLab(async (browser) => {
-  await writeBundle();
+await withLab(async (browser, headers) => {
+  await writeBundle(headers);
   const environment = {
     gitSha, date: new Date().toISOString(), node: process.version, chromium: browser.version(),
     os: { platform: os.platform(), version: os.version(), release: os.release(), arch: os.arch() },
@@ -61,7 +61,7 @@ await withLab(async (browser) => {
     for (let repetition = 1; repetition <= 15; repetition++) {
       let result;
       try {
-        result = await runScenario(browser, scenario, expectedHtml);
+        result = await runScenario(browser, scenario, expectedHtml, { headers });
       } catch (error) {
         result = { correctness: { passed: false, error: error.message }, metrics: {}, inputEvents: [] };
       }

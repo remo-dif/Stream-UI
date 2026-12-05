@@ -99,7 +99,10 @@ function stream(response, scenario, onFinished) {
   timer = setTimeout(send, firstChunkMs);
 }
 
-export function createMockServer(initialScenario, { browserOrigin = "http://127.0.0.1:3001" } = {}) {
+export function createMockServer(initialScenario, {
+  browserOrigin = "http://127.0.0.1:3001",
+  token = "perf-lab-local-session",
+} = {}) {
   validate(initialScenario);
   let scenario = initialScenario;
   let finishedAt = null;
@@ -145,7 +148,7 @@ export function createMockServer(initialScenario, { browserOrigin = "http://127.
         return json({ text: generateTokens(scenario).join("") });
       }
       if (pathname === "/lab/status" && method === "GET") return json({ finishedAt });
-      if (request.headers.authorization !== "Bearer perf-lab-local-session") {
+      if (request.headers.authorization !== "Bearer " + token) {
         return json({ error: "Unauthorized" }, 401);
       }
       if (pathname === prefix + "/usage/dashboard" && method === "GET") {
@@ -199,7 +202,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const config = JSON.parse(await readFile(source, "utf8"));
   const scenario = Array.isArray(config) ? config[0] : config;
   const port = Number(process.env.PERF_LAB_MOCK_PORT ?? 3000);
-  createMockServer(scenario).listen(port, "127.0.0.1", () => {
+  const token = process.env.PERF_LAB_TOKEN;
+  if (!token || !/^[a-f0-9]{64}$/.test(token)) throw new Error("Set a random PERF_LAB_TOKEN");
+  createMockServer(scenario, { token }).listen(port, "127.0.0.1", () => {
     console.log("Performance lab mock listening on 127.0.0.1:" + port);
   });
 }

@@ -1,18 +1,17 @@
 import { CookieMethodsServer, createServerClient } from "@supabase/ssr";
 import { NextRequest, NextResponse } from "next/server";
+import { hasPerfLabAccess, isPerfLabEnabled } from "@/lib/perf-lab-auth";
 
 const PUBLIC_PATHS = ["/login", "/api"];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (
-    process.env.PERF_LAB === "1" &&
-    process.env.NEXT_PUBLIC_PERF_LAB === "1" &&
-    /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(request.headers.get("host") ?? "")
-  ) {
+  if (isPerfLabEnabled()) {
     if (pathname === "/chat" || pathname.startsWith("/chat/")) {
-      return NextResponse.next();
+      return hasPerfLabAccess(request.headers)
+        ? NextResponse.next()
+        : new NextResponse(null, { status: 404 });
     }
     if (!pathname.startsWith("/api/")) {
       return new NextResponse(null, { status: 404 });
