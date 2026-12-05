@@ -4,6 +4,28 @@ import { join } from "node:path";
 export const primary = ["firstTextMs", "displayedCharsPerSecond", "lastTextAfterServerMs", "blockingMs"];
 export const metricNames = [...primary, "longTaskCount", "framesAbove50Ms", "heapBytes"];
 export const eventNames = ["inputDelayMs", "processingMs", "presentationDelayMs", "durationMs"];
+const inputMetrics = ["inputDurationP75Ms", "inputDurationMaxMs"];
+const overview = [...primary, "longTaskCount", "framesAbove50Ms", ...inputMetrics];
+const streaming = ["blockingMs", "longTaskCount", "framesAbove50Ms", "lastTextAfterServerMs"];
+export function primaryFor(name) {
+  if (name === "history-100") return ["firstTextMs", "blockingMs", "longTaskCount"];
+  if (name === "type-while-streaming") return [...streaming, ...inputMetrics];
+  if (name === "stream-code" || name === "stream-mixed-fast") return streaming;
+  return overview.filter((key) => applicable(name, key));
+}
+
+function applicable(name, key) {
+  if (inputMetrics.includes(key)) return name === "type-while-streaming";
+  if (key === "lastTextAfterServerMs") return !["stop-midstream", "error-midstream"].includes(name);
+  return true;
+}
+
+export function repetitionMetric(row, key) {
+  if (!applicable(row.scenario.name, key)) return null;
+  if (!inputMetrics.includes(key)) return row.metrics[key];
+  const latency = distribution(row.inputEvents.map(({ durationMs }) => durationMs));
+  return latency?.[key === "inputDurationP75Ms" ? "p75" : "max"] ?? null;
+}
 export const show = (value) => Number.isFinite(value) ? Number(value.toFixed(2)).toString() : "n/a";
 
 export function distribution(values) {
@@ -31,8 +53,8 @@ export function group(rows) {
 
 export function metrics(rows) {
   const valid = rows.filter(({ correctness }) => correctness.passed);
-  return Object.fromEntries(metricNames.map((name) =>
-    [name, distribution(valid.map((row) => row.metrics[name]))]));
+  return Object.fromEntries([...metricNames, ...inputMetrics].map((name) =>
+    [name, distribution(valid.map((row) => repetitionMetric(row, name)))]));
 }
 
 export function summary(rows) {
@@ -40,13 +62,13 @@ export function summary(rows) {
   const groups = group(rows);
   const lines = [
     "# Measurement summary", "", "Values are median [min, max] for correct repetitions.", "",
-    "| Scenario | Passed | " + primary.join(" | ") + " |",
-    "|---|---|" + primary.map(() => "---|").join(""),
+    "| Scenario | Passed | " + overview.join(" | ") + " |",
+    "|---|---|" + overview.map(() => "---|").join(""),
   ];
   for (const [name, repetitions] of groups) {
     const stats = metrics(repetitions);
     lines.push("| " + [name, repetitions.filter((row) => row.correctness.passed).length + "/" + repetitions.length,
-      ...primary.map((key) => range(stats[key]))].join(" | ") + " |");
+      ...overview.map((key) => applicable(name, key) ? range(stats[key]) : "")].join(" | ") + " |");
   }
   for (const [name, repetitions] of groups) {
     lines.push("", "## " + name, "", "| Metric | Samples | Median | Min | p75 | Max |", "|---|---|---|---|---|---|");
@@ -54,6 +76,7 @@ export function summary(rows) {
     const stats = { ...metrics(repetitions), ...Object.fromEntries(eventNames.map((key) =>
       ["event." + key, distribution(validEvents.map((entry) => entry[key]))])) };
     for (const [key, value] of Object.entries(stats)) {
+      if (!applicable(name, key)) continue;
       lines.push("| " + [key, value?.count ?? 0, show(value?.median), show(value?.min),
         show(value?.p75), show(value?.max)].join(" | ") + " |");
     }
@@ -65,7 +88,8 @@ export function summary(rows) {
 }
 
 export async function readRows(folder) {
-  const names = (await readdir(folder)).filter((name) => /-\d\d\.json$/.test(name)).sort();
+  const names = (await readdir(folder)).filter((name) => /(?:-\d\d|\.repetitions)\.json$/.test(name)).sort();
   if (!names.length) throw new Error("No repetitions in " + folder);
-  return Promise.all(names.map(async (name) => JSON.parse(await readFile(join(folder, name), "utf8"))));
+  return (await Promise.all(names.map(async (name) =>
+    JSON.parse(await readFile(join(folder, name), "utf8"))))).flat();
 }

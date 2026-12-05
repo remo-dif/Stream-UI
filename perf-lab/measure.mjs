@@ -58,6 +58,8 @@ await withLab(async (browser, headers, controlHeaders) => {
     idleMachineEnsured: process.env.PERF_LAB_IDLE_CONFIRMED === "1",
   };
   for (const scenario of scenarios) {
+    const scenarioRows = [];
+    const file = scenario.name + ".repetitions.json";
     for (let repetition = 1; repetition <= 15; repetition++) {
       let result;
       try {
@@ -67,9 +69,9 @@ await withLab(async (browser, headers, controlHeaders) => {
       }
       const row = { environment, scenario, repetition, ...result };
       rows.push(row);
-      const file = scenario.name + "-" + String(repetition).padStart(2, "0") + ".json";
-      await writeFile(join(folder, file), json(row));
-      console.log(file, result.correctness.passed ? "passed" : JSON.stringify(result.correctness));
+      scenarioRows.push(row);
+      await writeFile(join(folder, file), JSON.stringify(scenarioRows) + "\n");
+      console.log(scenario.name, repetition, result.correctness.passed ? "passed" : JSON.stringify(result.correctness));
     }
     await writeFile(join(folder, "summary.md"), summary(rows));
   }
