@@ -20,11 +20,13 @@ test("scenario profiles generate deterministic, bounded output", () => {
 
 test("mock serves history, SSE completion, and deterministic stream errors", async (t) => {
   const scenario = { ...scenarios[0], totalTokens: 8, firstChunkMs: 1, tokensPerSecond: 1000 };
-  const server = createMockServer(scenario).listen(0, "127.0.0.1");
+  const controlToken = "a".repeat(64);
+  const server = createMockServer(scenario, { controlToken }).listen(0, "127.0.0.1");
   t.after(() => server.close());
   await once(server, "listening");
   const origin = "http://127.0.0.1:" + server.address().port;
   const headers = { Authorization: "Bearer perf-lab-local-session", "Content-Type": "application/json" };
+  const controlHeaders = { Authorization: "Bearer " + controlToken };
   const conversations = origin + "/api/v1/chat/conversations";
   const history = await fetch(conversations + "/history/messages?limit=100", { headers });
   const items = await history.json();
@@ -40,8 +42,21 @@ test("mock serves history, SSE completion, and deterministic stream errors", asy
   const events = (await response.text()).trim().split("\n\n");
   assert.equal(events.pop(), "data: [DONE]");
   assert.equal(events.map((event) => JSON.parse(event.slice(6)).text).join(""), generateTokens(scenario).join(""));
-  assert.ok((await (await fetch(origin + "/lab/status")).json()).finishedAt);
+  const status = (headers) => fetch(origin + "/lab/status", { headers });
+  const reset = (headers) => fetch(origin + "/lab/scenario", {
+    method: "POST", headers, body: JSON.stringify({ ...scenario, errorAfterChunks: 1 }),
+  });
+  const completed = await status(controlHeaders);
+  assert.equal(completed.status, 200);
+  const { finishedAt } = await completed.json();
+  assert.ok(finishedAt);
 
-  await post(origin + "/lab/scenario", { ...scenario, errorAfterChunks: 1 });
+  for (const unauthorized of [{}, { Authorization: "Bearer " + "b".repeat(64) }, headers]) {
+    assert.equal((await status(unauthorized)).status, 401);
+    assert.equal((await reset(unauthorized)).status, 401);
+  }
+  assert.equal((await (await status(controlHeaders)).json()).finishedAt, finishedAt);
+  assert.equal((await reset(controlHeaders)).status, 200);
+  assert.equal((await (await status(controlHeaders)).json()).finishedAt, null);
   assert.match(await (await send()).text(), /data: \{"error":"Mock stream error"\}/);
 });

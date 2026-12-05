@@ -1,4 +1,5 @@
 import { createServer } from "node:http";
+import { timingSafeEqual } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
@@ -102,8 +103,13 @@ function stream(response, scenario, onFinished) {
 export function createMockServer(initialScenario, {
   browserOrigin = "http://127.0.0.1:3001",
   token = "perf-lab-local-session",
+  controlToken,
 } = {}) {
   validate(initialScenario);
+  if (!controlToken || !/^[a-f0-9]{64}$/.test(controlToken) || controlToken === token) {
+    throw new Error("Set a separate random mock control token");
+  }
+  const controlCredential = Buffer.from(controlToken, "hex");
   let scenario = initialScenario;
   let finishedAt = null;
   let generation = 0;
@@ -140,6 +146,12 @@ export function createMockServer(initialScenario, {
     }).end(JSON.stringify(body));
     try {
       if (method === "OPTIONS") return response.writeHead(204).end();
+      if (pathname.startsWith("/lab/")) {
+        const supplied = /^Bearer ([a-f0-9]{64})$/.exec(request.headers.authorization ?? "")?.[1];
+        if (!supplied || !timingSafeEqual(controlCredential, Buffer.from(supplied, "hex"))) {
+          return json({ error: "Unauthorized" }, 401);
+        }
+      }
       if (pathname === "/lab/scenario" && method === "POST") {
         const proposed = await readJson(request);
         validate(proposed);
@@ -204,7 +216,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const port = Number(process.env.PERF_LAB_MOCK_PORT ?? 3000);
   const token = process.env.PERF_LAB_TOKEN;
   if (!token || !/^[a-f0-9]{64}$/.test(token)) throw new Error("Set a random PERF_LAB_TOKEN");
-  createMockServer(scenario, { token }).listen(port, "127.0.0.1", () => {
+  const controlToken = process.env.PERF_LAB_CONTROL_TOKEN;
+  createMockServer(scenario, { token, controlToken }).listen(port, "127.0.0.1", () => {
     console.log("Performance lab mock listening on 127.0.0.1:" + port);
   });
 }

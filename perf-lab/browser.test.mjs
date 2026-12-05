@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { origin, restrictLabRequests, runScenario, scenarios, withLab } from "./browser.mjs";
 import { expectedHtml } from "./markdown.mjs";
 
-await withLab(async (browser, headers) => {
+await withLab(async (browser, headers, controlHeaders) => {
   for (const pathname of ["/chat/empty", "/api/perf-lab/session"]) {
     for (const secret of [undefined, "0".repeat(64)]) {
       const response = await fetch(origin + pathname, {
@@ -57,14 +57,14 @@ await withLab(async (browser, headers) => {
 
   for (const name of ["stream-code", "history-100", "stop-midstream", "error-midstream", "type-while-streaming"]) {
     const scenario = scenarios.find((entry) => entry.name === name);
-    const result = await runScenario(browser, scenario, expectedHtml, { headers });
+    const result = await runScenario(browser, scenario, expectedHtml, { headers, controlHeaders });
     console.log(name, result.correctness);
     assert.ok(result.metrics.firstTextMs > 0, name + " did not render response text");
     assert.ok(result.correctness.passed, name + " failed the UI checks");
   }
   const stop = scenarios.find(({ name }) => name === "stop-midstream");
   for (const width of [390, 1280]) {
-    const result = await runScenario(browser, stop, expectedHtml, { headers, width, keyboard: true });
+    const result = await runScenario(browser, stop, expectedHtml, { headers, controlHeaders, width, keyboard: true });
     assert.ok(result.metrics.firstTextMs > 0 && result.correctness.passed,
       "Keyboard submission and stop failed at " + width + "px");
   }

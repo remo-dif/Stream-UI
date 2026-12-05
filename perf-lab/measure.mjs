@@ -48,7 +48,7 @@ async function writeBundle(headers) {
 }
 
 const rows = [];
-await withLab(async (browser, headers) => {
+await withLab(async (browser, headers, controlHeaders) => {
   await writeBundle(headers);
   const environment = {
     gitSha, date: new Date().toISOString(), node: process.version, chromium: browser.version(),
@@ -61,7 +61,7 @@ await withLab(async (browser, headers) => {
     for (let repetition = 1; repetition <= 15; repetition++) {
       let result;
       try {
-        result = await runScenario(browser, scenario, expectedHtml, { headers });
+        result = await runScenario(browser, scenario, expectedHtml, { headers, controlHeaders });
       } catch (error) {
         result = { correctness: { passed: false, error: error.message }, metrics: {}, inputEvents: [] };
       }

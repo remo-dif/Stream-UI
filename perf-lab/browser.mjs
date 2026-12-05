@@ -35,8 +35,10 @@ export async function build() {
 export async function withLab(callback, { headed = false } = {}) {
   const secret = randomBytes(32).toString("hex");
   const token = randomBytes(32).toString("hex");
+  const controlToken = randomBytes(32).toString("hex");
+  const controlHeaders = { Authorization: "Bearer " + controlToken };
   const headers = { "x-perf-lab-secret": secret };
-  const mock = createMockServer(scenarios[0], { token });
+  const mock = createMockServer(scenarios[0], { token, controlToken });
   mock.listen(3000, "127.0.0.1");
   await once(mock, "listening");
   let app;
@@ -56,7 +58,7 @@ export async function withLab(callback, { headed = false } = {}) {
       await new Promise((resolve) => setTimeout(resolve, 250));
     }
     browser = await chromium.launch({ headless: !headed });
-    return await callback(browser, headers);
+    return await callback(browser, headers, controlHeaders);
   } finally {
     await browser?.close();
     if (app && app.exitCode === null) app.kill();
@@ -126,13 +128,16 @@ export async function restrictLabRequests(context, headers) {
         url.pathname === "/api/perf-lab/session";
       return needsSecret ? route.continue({ headers: { ...request.headers(), ...headers } }) : route.continue();
     }
-    return url.origin === backend ? route.continue() : route.abort();
+    return url.origin === backend && !url.pathname.startsWith("/lab/")
+      ? route.continue()
+      : route.abort();
   });
 }
 
-export async function runScenario(browser, scenario, expectedHtml, { headers, width = 1280, keyboard = false }) {
+export async function runScenario(browser, scenario, expectedHtml, { headers, controlHeaders, width = 1280, keyboard = false }) {
   const response = await fetch(backend + "/lab/scenario", {
     method: "POST",
+    headers: controlHeaders,
     body: JSON.stringify(scenario),
   });
   if (!response.ok) throw new Error(await response.text());
@@ -166,7 +171,9 @@ export async function runScenario(browser, scenario, expectedHtml, { headers, wi
     }
     await stop.waitFor({ state: "hidden", timeout: 45000 });
     const data = await page.evaluate(() => window.readLab());
-    const { finishedAt } = await (await fetch(backend + "/lab/status")).json();
+    const status = await fetch(backend + "/lab/status", { headers: controlHeaders });
+    if (!status.ok) throw new Error("Could not read lab stream status: HTTP " + status.status);
+    const { finishedAt } = await status.json();
     const message = page.locator(".chat-prose").nth(historyCount);
     const visible = await message.count() ? (await message.textContent()) ?? "" : "";
     const banner = await page.getByText("Something went wrong", { exact: false }).first().isVisible();

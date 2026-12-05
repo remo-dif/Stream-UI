@@ -38,6 +38,9 @@ secret before allowing chat navigation. The client obtains its session from
 the server after a second secret check. The runner attaches the secret to
 local chat and session requests. The session endpoint does not cache its
 response. The production server rejects lab startup without both credentials.
+The runner generates a third bearer token for mock scenario resets and
+completion status. It keeps this token in the runner process and excludes
+mock control endpoints from browser requests.
 
 Application files touched for lab auth are `next.config.ts`, `proxy.ts`
 (named `middleware.ts` at the baseline tag),
