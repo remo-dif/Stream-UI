@@ -18,3 +18,4 @@ Compare each variant to that reference and to the preceding measured step.
 
 | Commit | Hypothesis | Measurement folder | Result |
 |---|---|---|---|
+| `478c2c4` | Post-merge operational reference | [optimization-reference](../measurements/03-optimization-reference-478c2c4/summary.md) | All correctness checks passed. AC connected. Exclusive machine use unconfirmed. |
