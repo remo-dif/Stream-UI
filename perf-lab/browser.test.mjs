@@ -55,7 +55,7 @@ await withLab(async (browser, headers, controlHeaders) => {
     await context.close();
   }
 
-  for (const name of ["stream-code", "history-100", "stop-midstream", "error-midstream", "type-while-streaming"]) {
+  for (const name of ["stream-prose", "stream-code", "history-100", "stop-midstream", "error-midstream", "type-while-streaming"]) {
     const scenario = scenarios.find((entry) => entry.name === name);
     const result = await runScenario(browser, scenario, expectedHtml, { headers, controlHeaders });
     console.log(name, result.correctness);
