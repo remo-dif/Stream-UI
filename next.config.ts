@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_PERF_LAB: process.env.PERF_LAB === "1" ? "1" : "0",
+  },
   // Proxy API calls to NestJS backend
   async rewrites() {
     return [

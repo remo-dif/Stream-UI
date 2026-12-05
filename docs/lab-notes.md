@@ -28,3 +28,13 @@ stream through `TextStreamChatTransport`.
 
 This backend contract is assumed from the frontend. The sibling Stream-API
 checkout was absent, so the backend controller was not verified.
+
+## Lab authentication
+
+Set `PERF_LAB=1` for both build and start. Next derives the browser flag at
+build time. The auth hook then seeds an in-memory lab session without creating
+a Supabase client. Middleware permits local chat navigation in lab mode.
+Bind the lab application and mock to loopback.
+
+Application files touched for lab auth are `next.config.ts`, `middleware.ts`,
+`hooks/useAuth.ts`, and the new `lib/perf-lab-auth.ts`.

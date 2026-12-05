@@ -6,6 +6,15 @@ const PUBLIC_PATHS = ["/login", "/api"];
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  if (
+    process.env.PERF_LAB === "1" &&
+    (request.nextUrl.hostname === "localhost" ||
+      request.nextUrl.hostname === "127.0.0.1") &&
+    (pathname === "/chat" || pathname.startsWith("/chat/"))
+  ) {
+    return NextResponse.next();
+  }
+
   // Allow public paths without auth check
   if (PUBLIC_PATHS.some((p) => pathname.startsWith(p))) {
     return NextResponse.next();

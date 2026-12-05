@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase";
 import { ApiError, authApi } from "@/lib/api";
 import { useAuthStore } from "@/lib/store";
+import { perfLabSession } from "@/lib/perf-lab-auth";
 
 function isInvalidSessionError(error: unknown) {
   return (
@@ -21,6 +22,13 @@ export function useAuthInit() {
   const { setUser, setToken, setLoading, logout } = useAuthStore();
 
   useEffect(() => {
+    if (process.env.NEXT_PUBLIC_PERF_LAB === "1") {
+      setToken(perfLabSession.token);
+      setUser(perfLabSession.user);
+      setLoading(false);
+      return;
+    }
+
     const supabase = createClient();
 
     const clearInvalidSession = async () => {
