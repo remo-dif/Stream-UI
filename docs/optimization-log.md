@@ -5,5 +5,16 @@ each commit. Keep unsuccessful results. Compare ranges and classify primary
 metric changes as clear, inconclusive, or worse. If a primary metric is
 clearly worse, report it prominently and pause the optimization sequence.
 
+The historical reference `ref-1` is the combined framework upgrade and
+composer accessibility change. The composer was a product change outside
+the original lab-only baseline scope. The historical comparison against
+[baseline and repeat](../measurements/02-next16-composer-d89e6ea/comparison.md)
+found overlapping ranges for the metrics available at that time. The
+original baseline remains tagged `step-00-baseline`.
+
+Use the fresh post-merge reference for the optimization sequence. This
+includes the lab hardening and the same harness used for the variants.
+Compare each variant to that reference and to the preceding measured step.
+
 | Commit | Hypothesis | Measurement folder | Result |
 |---|---|---|---|

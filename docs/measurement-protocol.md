@@ -19,22 +19,31 @@ frontend run on loopback, and Chromium blocks requests outside those origins.
 - First text is the elapsed time between the form submit mark and the first
   mutation with nonempty assistant text in an element with layout boxes.
   This approximates when the text becomes visible and can precede paint.
+  In the history scenario, the runner waits for the seeded history to mount
+  before submitting. Initial history loading and rendering are excluded,
+  while the cost of updating the populated list during the stream is included.
 - Display rate is the final observed character count divided by the time
   between the first and last text mutations. Markdown rendering can change
   the displayed character count nonmonotonically.
 - Last text after server is the last mutation time on the browser wall clock
   minus mock EOF time on the same host. Negative values are possible when
-  text renders before EOF. Stopped responses may have no EOF value.
-- Long tasks are entries that start during the observation window. Blocking
-  time is the sum of each entry's duration above fifty milliseconds.
+  text renders before EOF. The summary and comparator exclude this metric
+  for the stop and injected-error scenarios because their termination is not
+  normal EOF. Historical raw data is retained.
+- `longTaskCount` counts long-task entries whose start time is between the
+  submit mark and collection. `blockingMs` sums
+  `max(0, duration - 50 ms)` for those entries.
 - Event Timing uses browser-reported input entries over the available
   threshold. Processing includes handler execution. Presentation delay is
   the difference between event duration and handler completion. Chromium
   rounds durations and may omit fast events.
-- Frame cadence uses animation frame callback gaps above fifty milliseconds.
+  The input duration p75 and maximum are calculated per repetition before
+  comparing ranges across repetitions.
+- `framesAbove50Ms` counts animation frame callback gaps strictly above
+  fifty milliseconds between submission and collection.
   It approximates cadence without GPU or paint instrumentation.
-- Heap is Chromium's approximate reported JS heap after forced garbage
-  collection.
+- `heapBytes` is Chromium's `Runtime.getHeapUsage().usedSize` in bytes
+  after `HeapProfiler.collectGarbage` completes.
 - Correctness compares whitespace-normalized rendered Markdown text, checks
   for the expected error or stop state, and verifies the typed value. Failed
   repetitions are preserved and excluded from metric summaries.
@@ -45,8 +54,12 @@ frontend run on loopback, and Chromium blocks requests outside those origins.
 
 These are laboratory measurements on a single machine with a mock backend.
 They do not estimate real provider latency. Compare both baseline folders
-using `npm.cmd run compare -- <folderA> <folderB>`. Disjoint min–max ranges
-are labeled clear. Overlapping ranges are inconclusive. Keep both runs.
+using `npm.cmd run compare -- <folderA> <folderB>`. A disjoint range is a
+clear improvement or worse, according to metric direction. Overlapping
+ranges are inconclusive. A failed correctness check blocks a verdict. A
+missing applicable metric is unavailable and cannot support promotion.
 For comparing separate commits, run the same protocol and settings at each
 clean commit. Local output is ignored until explicitly added with
-`git add -f -- <reviewed folders>`.
+`git add -f -- <reviewed folders>`. New folders store one compact
+repetition array per scenario. The comparison tool also reads the
+historical per-repetition files.
