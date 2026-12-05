@@ -8,11 +8,15 @@ export async function middleware(request: NextRequest) {
 
   if (
     process.env.PERF_LAB === "1" &&
-    (request.nextUrl.hostname === "localhost" ||
-      request.nextUrl.hostname === "127.0.0.1") &&
-    (pathname === "/chat" || pathname.startsWith("/chat/"))
+    process.env.NEXT_PUBLIC_PERF_LAB === "1" &&
+    /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(request.headers.get("host") ?? "")
   ) {
-    return NextResponse.next();
+    if (pathname === "/chat" || pathname.startsWith("/chat/")) {
+      return NextResponse.next();
+    }
+    if (!pathname.startsWith("/api/")) {
+      return new NextResponse(null, { status: 404 });
+    }
   }
 
   // Allow public paths without auth check

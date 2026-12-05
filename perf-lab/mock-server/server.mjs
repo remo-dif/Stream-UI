@@ -103,6 +103,7 @@ export function createMockServer(initialScenario, { browserOrigin = "http://127.
   validate(initialScenario);
   let scenario = initialScenario;
   let finishedAt = null;
+  let generation = 0;
   let nextId = 0;
   const conversations = new Map();
   function addConversation(id, title, messages = []) {
@@ -111,6 +112,7 @@ export function createMockServer(initialScenario, { browserOrigin = "http://127.
     return conversation;
   }
   function reset() {
+    generation++;
     finishedAt = null;
     nextId = 0;
     conversations.clear();
@@ -178,7 +180,10 @@ export function createMockServer(initialScenario, { browserOrigin = "http://127.
       if (match[2] && method === "POST") {
         const { content } = await readJson(request);
         if (typeof content !== "string" || !content.trim()) return json({ error: "Content required" }, 400);
-        return stream(response, scenario, (time) => { finishedAt = time; });
+        const activeGeneration = generation;
+        return stream(response, scenario, (time) => {
+          if (activeGeneration === generation) finishedAt = time;
+        });
       }
       return json({ error: "Method not allowed" }, 405);
     } catch (error) {
