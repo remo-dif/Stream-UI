@@ -20,6 +20,33 @@ interface ChatMessageProps {
   onRegenerate?: () => void;
 }
 
+function hasOpenCodeFence(
+  markdown: string,
+  position?: {
+    start: { line: number; offset?: number };
+    end: { line: number; offset?: number };
+  },
+) {
+  if (!position) return false;
+  const { start: { offset: start }, end: { offset: end } } = position;
+  if (start === undefined || end === undefined) return false;
+  const fence = /^(\x60{3,}|~{3,})/.exec(markdown.slice(start, start + 3));
+  if (!fence) return false;
+
+  const marker = fence[0][0];
+  let length = 3;
+  while (markdown[start + length] === marker) length++;
+  if (position.start.line === position.end.line) return true;
+
+  const lastLineStart = Math.max(
+    markdown.lastIndexOf("\n", end - 1),
+    markdown.lastIndexOf("\r", end - 1),
+  ) + 1;
+  const lastLine = markdown.slice(lastLineStart, end).replace(/^(?:[ \t]*>)*[ \t]*/, "");
+  const closingFence = /^(\x60{3,}|~{3,})[ \t]*$/.exec(lastLine)?.[1];
+  return !closingFence || closingFence[0] !== marker || closingFence.length < length;
+}
+
 /**
  * ChatMessage Component
  * 
@@ -106,7 +133,7 @@ export const ChatMessage = memo(function ChatMessage({
                   code({ className, children, ...props }) {
                     const match = /language-(\w+)/.exec(className || "");
                     const isBlock = match !== null;
-                    return isBlock ? (
+                    return isBlock && !(isStreaming && hasOpenCodeFence(textContent, props.node?.position)) ? (
                       <SyntaxHighlighter
                         style={oneDark}
                         language={match[1]}
