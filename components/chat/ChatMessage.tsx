@@ -94,6 +94,7 @@ export const ChatMessage = memo(function ChatMessage({
       className={cn(
         "group flex items-end gap-3 px-4 py-2 animate-fade-in",
         isUser ? "flex-row-reverse" : "flex-row",
+        !isLast && "chat-message-offscreen",
       )}
     >
       {/* Avatar */}

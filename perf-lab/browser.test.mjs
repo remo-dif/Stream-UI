@@ -72,6 +72,9 @@ await withLab(async (browser, headers, controlHeaders) => {
     assert.ok(await scroll.evaluate((element) => element.scrollTop <= 64),
       "Streaming moved the reader away from the top of history");
     await page.getByRole("button", { name: "Stop generation", exact: true }).click();
+    const searchText = (await messages.nth(49).locator("p").first().textContent()).slice(0, 100);
+    assert.ok(await page.evaluate((query) => window.find(query, false, false, true), searchText),
+      "Browser text search could not find a message outside the scroll viewport");
   } finally {
     await scrollContext.close();
   }
