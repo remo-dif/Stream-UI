@@ -20,3 +20,4 @@ Compare each variant to that reference and to the preceding measured step.
 |---|---|---|---|
 | `478c2c4` | Post-merge operational reference | [optimization-reference](../measurements/03-optimization-reference-478c2c4/summary.md) | All correctness checks passed. AC connected. Exclusive machine use unconfirmed. |
 | `13cf27a` | Memoize unchanged chat messages | [memoized-messages](../measurements/04-memoized-messages-13cf27a/summary.md) | **Worse on primary metrics. Sequence stopped.** Correctness passed. AC connected. Exclusive machine use unconfirmed. See the [complete comparison](optimization-summary.md). |
+| `d274da9` | Highlight code when the fence closes | [highlight-on-close](../measurements/05-highlight-on-close-d274da9/comparison.md) | Correctness passed. Code blocking time improved, while code long tasks, slow frames and final-text lag worsened against the preceding run. Continued measuring as requested. |
