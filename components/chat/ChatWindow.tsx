@@ -14,6 +14,8 @@ import { chatApi } from "@/lib/api";
 import { useAuthStore } from "@/lib/store";
 import type { TokenUsageMetadata } from "@/types";
 
+const CHAT_UPDATE_INTERVAL_MS = 50;
+
 interface ChatWindowProps {
   conversationId: string;
   initialTitle?: string;
@@ -62,6 +64,7 @@ export function ChatWindow({
     clearError,
   } = useChat({
     id: conversationId,
+    experimental_throttle: CHAT_UPDATE_INTERVAL_MS,
 
     /**
      * Transport Layer:
