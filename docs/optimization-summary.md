@@ -1,5 +1,8 @@
 # Optimization summary
 
+The [confirmation runs](memoization-repeat.md) reproduced the history
+benefits. The original regressions did not reproduce in the repeat pair.
+
 **Sequence stopped at memoized-messages.** The variant passed correctness but
 clearly worsened primary metrics. It remains in the experiment history and
 is not recommended for promotion without another controlled investigation.
