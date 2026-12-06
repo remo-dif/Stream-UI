@@ -75,6 +75,14 @@ await withLab(async (browser, headers, controlHeaders) => {
     const searchText = (await messages.nth(49).locator("p").first().textContent()).slice(0, 100);
     assert.ok(await page.evaluate((query) => window.find(query, false, false, true), searchText),
       "Browser text search could not find a message outside the scroll viewport");
+    const regenerate = page.getByTitle("Regenerate", { exact: true });
+    const [request] = await Promise.all([
+      page.waitForRequest((request) => request.url() === origin + "/api/chat" &&
+        request.method() === "POST" && request.postDataJSON().trigger === "regenerate-message"),
+      regenerate.click(),
+    ]);
+    assert.equal(request.postDataJSON().conversationId, "history");
+    await page.getByRole("button", { name: "Stop generation", exact: true }).click();
   } finally {
     await scrollContext.close();
   }

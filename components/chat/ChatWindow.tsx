@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useCallback, useState } from "react";
+import { useEffect, useRef, useCallback, useMemo, useState } from "react";
 import { useChat } from "@ai-sdk/react";
-import { TextStreamChatTransport } from "ai";
 import { toast } from "sonner";
 import { MessageSquare } from "lucide-react";
 import { ChatMessage } from "./ChatMessage";
@@ -11,6 +10,7 @@ import { TypingIndicator } from "./TypingIndicator";
 import { ChatErrorBanner } from "./ChatErrorBanner";
 import { useChatInput } from "@/hooks/useChatInput";
 import { chatApi } from "@/lib/api";
+import { createChatTransport } from "@/lib/chat-transport";
 import { useAuthStore } from "@/lib/store";
 import type { TokenUsageMetadata } from "@/types";
 
@@ -52,6 +52,12 @@ export function ChatWindow({
   const [tokenUsage, setTokenUsage] = useState<TokenUsageMetadata | null>(null);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
   const [isHistoryLoading, setIsHistoryLoading] = useState(true);
+  const transport = useMemo(() => createChatTransport(
+    chatApi.streamUrl(),
+    conversationId,
+    () => useAuthStore.getState().token,
+    () => setQuotaExceeded(true),
+  ), [conversationId]);
 
   // ─── AI SDK v5 Stream Configuration ────────────────────────────────────────
 
@@ -68,32 +74,7 @@ export function ChatWindow({
     id: conversationId,
     experimental_throttle: CHAT_UPDATE_INTERVAL_MS,
 
-    /**
-     * Transport Layer:
-     * In AI SDK v5, DefaultChatTransport abstracts the HTTP request.
-     * We use it here to dynamically inject the latest Bearer token
-     * and tenant metadata without polluting the main hook state.
-     */
-    transport: new TextStreamChatTransport({
-      api: chatApi.streamUrl(),
-      headers: () => ({
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      }),
-      body: () => ({
-        conversationId,
-      }),
-      // Custom fetch interceptor for error handling before the stream starts
-      fetch: async (url, init) => {
-        const res = await fetch(url, init);
-        if (!res.ok) {
-          const body = await res.json().catch(() => ({}));
-          // Specialized 402 handling: if the backend reports payment required, we disable input
-          if (res.status === 402) setQuotaExceeded(true);
-          throw new Error(body.error || `HTTP ${res.status}`);
-        }
-        return res;
-      },
-    }),
+    transport,
 
     // Captured when the stream finishes successfully
     onFinish() {
