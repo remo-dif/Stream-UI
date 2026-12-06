@@ -15,6 +15,7 @@ import { useAuthStore } from "@/lib/store";
 import type { TokenUsageMetadata } from "@/types";
 
 const CHAT_UPDATE_INTERVAL_MS = 50;
+const FOLLOW_SCROLL_THRESHOLD_PX = 64;
 
 interface ChatWindowProps {
   conversationId: string;
@@ -47,6 +48,7 @@ export function ChatWindow({
   void initialTitle;
   const { token } = useAuthStore();
   const scrollRef = useRef<HTMLDivElement>(null);
+  const followScroll = useRef(true);
   const [tokenUsage, setTokenUsage] = useState<TokenUsageMetadata | null>(null);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
   const [isHistoryLoading, setIsHistoryLoading] = useState(true);
@@ -144,12 +146,17 @@ export function ChatWindow({
       sendMessage({ text });
     }, isLoading);
 
-  // Auto-scroll to bottom whenever messages change or loading state toggles
   useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
-  }, [messages, isLoading]);
+    followScroll.current = true;
+  }, [conversationId]);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const el = scrollRef.current;
+      if (el && followScroll.current) el.scrollTo({ top: el.scrollHeight, behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [conversationId, messages, isLoading, isHistoryLoading]);
 
   // Auto-generate conversation title from the first user message if no title exists
   useEffect(() => {
@@ -175,7 +182,11 @@ export function ChatWindow({
       {/* ── Messages area ───────────────────────────────────────────────── */}
       <div
         ref={scrollRef}
-        className="flex-1 overflow-y-auto py-4 scroll-smooth"
+        className="flex-1 overflow-y-auto py-4"
+        onScroll={(event) => {
+          const el = event.currentTarget;
+          followScroll.current = el.scrollHeight - el.scrollTop - el.clientHeight <= FOLLOW_SCROLL_THRESHOLD_PX;
+        }}
       >
         {isHistoryLoading ? (
           <div className="flex items-center justify-center h-full min-h-[40vh] text-sm text-muted-foreground">

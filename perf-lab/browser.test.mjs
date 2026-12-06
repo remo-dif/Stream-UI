@@ -55,6 +55,27 @@ await withLab(async (browser, headers, controlHeaders) => {
     await context.close();
   }
 
+  const scrollContext = await browser.newContext();
+  try {
+    await restrictLabRequests(scrollContext, headers);
+    const page = await scrollContext.newPage();
+    await page.goto(origin + "/chat/history");
+    const messages = page.locator(".chat-prose");
+    await messages.nth(49).waitFor({ state: "attached" });
+    const scroll = page.locator(".overflow-y-auto").filter({ has: messages.first() }).last();
+    await scroll.evaluate((element) => { element.scrollTop = 0; });
+    await scroll.evaluate(() => new Promise(requestAnimationFrame));
+    const input = page.getByRole("textbox", { name: "Message", exact: true });
+    await input.fill("Keep my place in the history");
+    await input.press("Enter");
+    await messages.nth(50).waitFor({ state: "attached" });
+    assert.ok(await scroll.evaluate((element) => element.scrollTop <= 64),
+      "Streaming moved the reader away from the top of history");
+    await page.getByRole("button", { name: "Stop generation", exact: true }).click();
+  } finally {
+    await scrollContext.close();
+  }
+
   for (const name of ["stream-prose", "stream-code", "history-100", "stop-midstream", "error-midstream", "type-while-streaming"]) {
     const scenario = scenarios.find((entry) => entry.name === name);
     const result = await runScenario(browser, scenario, expectedHtml, { headers, controlHeaders });
