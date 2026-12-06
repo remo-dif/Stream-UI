@@ -1,5 +1,9 @@
 # Optimization summary
 
+This file preserves the initial memoization decision. See the
+[completed campaign](optimization-campaign.md) for all subsequent steps
+and the final cumulative result.
+
 The [confirmation runs](memoization-repeat.md) reproduced the history
 benefits. The original regressions did not reproduce in the repeat pair.
 
