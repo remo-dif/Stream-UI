@@ -72,12 +72,14 @@ try {
       Where-Object { $_.Name -match ('^\d+-' + [regex]::Escape("$label-$sha") + '$') } |
       Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if ($folder) {
-      [ordered]@{
+      $record = [ordered]@{
         label = $label
         exitCode = $runExitCode
         before = $before
         after = (Get-Conditions)
-      } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $folder.FullName 'machine-conditions.json') -Encoding utf8
+      } | ConvertTo-Json -Depth 6
+      [IO.File]::WriteAllText((Join-Path $folder.FullName 'machine-conditions.json'),
+        ($record.Replace("`r`n", "`n") + "`n"))
     }
     if ($runExitCode -ne 0) { throw "Benchmark failed for $label (exit $runExitCode)" }
   }
