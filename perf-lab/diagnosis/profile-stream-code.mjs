@@ -11,6 +11,9 @@ const traceCategories = ["devtools.timeline", "disabled-by-default-devtools.time
 const scenario = scenarios.find(({ name }) => name === "stream-code");
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 const output = "measurements/stream-code-profiles";
+const machineScript = await readFile(new URL("./machine-conditions.ps1", import.meta.url), "utf8");
+const conditions = () => JSON.parse(execFileSync("powershell.exe", ["-NoProfile", "-Command",
+  machineScript + "\nGet-Conditions | ConvertTo-Json -Depth 6"], { encoding: "utf8" }));
 const references = [
   { original: "478c2c4", branch: "diagnosis-reference" },
   { original: "c155223", branch: "diagnosis-final" },
@@ -172,12 +175,19 @@ try {
       urls.clear();
       const base = { original, sha, repetition, samplingIntervalUs, traceCategories, throttle, scenario };
       try {
+        const before = conditions();
+        if (!before.acOnline || !before.acSleepDisabled || !before.screenSaverDisabled ||
+            before.browsers.length || before.labListeners.length) {
+          throw new Error("Machine preflight failed for profile " + original);
+        }
         await build();
         const data = await withLab(async (browser, headers, controlHeaders) => {
           const { profile, trace, metrics, correctness } = await profileScenario(browser, headers, controlHeaders);
           return { chromium: browser.version(), metrics, correctness, attribution: await attribute(profile, trace) };
         });
-        await writeFile(file, JSON.stringify({ ...base, ...data }, null, 2) + "\n", { flag: "wx" });
+        const after = conditions();
+        await writeFile(file, JSON.stringify({ ...base, ...data, machineConditions: { before, after } }, null, 2) +
+          "\n", { flag: "wx" });
         console.log("Profile saved:", original, repetition);
       } catch (error) {
         await writeFile(file + ".error.json", JSON.stringify({ ...base, error: error.message }, null, 2) + "\n");
