@@ -14,7 +14,6 @@ import { createChatTransport } from "@/lib/chat-transport";
 import { useAuthStore } from "@/lib/store";
 import type { TokenUsageMetadata } from "@/types";
 
-const CHAT_UPDATE_INTERVAL_MS = 50;
 const FOLLOW_SCROLL_THRESHOLD_PX = 64;
 
 interface ChatWindowProps {
@@ -72,7 +71,6 @@ export function ChatWindow({
     clearError,
   } = useChat({
     id: conversationId,
-    experimental_throttle: CHAT_UPDATE_INTERVAL_MS,
 
     transport,
 
