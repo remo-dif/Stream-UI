@@ -47,7 +47,7 @@ import React from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
+import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism/index.js";
 import { installMicroBenchmark } from ${JSON.stringify(browserModule)};
 ${extractRenderer(commits.reference, "reference")}
 ${extractRenderer(commits.final, "final")}
@@ -60,6 +60,7 @@ await writeFile(entry, ts.transpileModule(source, {
 await new Promise((resolve, reject) => {
   const compiler = webpack({
     mode: "production", entry, output: { path: temp, filename: "micro.js" },
+    optimization: { minimize: false },
     performance: { hints: false },
   });
   compiler.run((error, stats) => compiler.close(() => {
@@ -93,7 +94,7 @@ try {
   const cdp = await context.newCDPSession(page);
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: throttle });
   await page.goto(address);
-  await page.waitForFunction(() => typeof window.runMicroBenchmark === "function", { timeout: 10000 });
+  await page.waitForFunction(() => typeof window.runMicroBenchmark === "function", undefined, { timeout: 10000 });
   const timings = await page.evaluate((tokens) => window.runMicroBenchmark(tokens), generateTokens(scenario));
   result = { ...timings, chromium: browser.version(), throttle, scenario, commits };
 } finally {
