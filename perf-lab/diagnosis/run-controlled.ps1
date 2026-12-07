@@ -55,7 +55,7 @@ try {
     @{ commit = $reference; suffix = 'A2' },
     @{ commit = $variant; suffix = 'B2' }
   )) {
-    $label = "$prefix-$($run.suffix)"
+    $label = "$prefix-$($run.suffix.ToLowerInvariant())"
     git switch --detach $run.commit
     if ($LASTEXITCODE -ne 0 -or (git status --porcelain)) { throw "Unclean checkout for $label" }
     $sha = git rev-parse --short=7 HEAD
