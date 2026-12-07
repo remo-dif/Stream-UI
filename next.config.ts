@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 import { PHASE_PRODUCTION_SERVER } from "next/constants";
 
 const nextConfig: NextConfig = {
+  ...(process.env.PERF_LAB === "1" && process.env.PERF_LAB_SOURCEMAPS === "1"
+    ? { productionBrowserSourceMaps: true }
+    : {}),
   env: {
     NEXT_PUBLIC_PERF_LAB: process.env.PERF_LAB === "1" ? "1" : "0",
   },
