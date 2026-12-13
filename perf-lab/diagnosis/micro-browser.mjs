@@ -6,7 +6,7 @@ import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
 import refractor from "refractor";
 
-export function installMicroBenchmark(components) {
+export function installMicroBenchmark(components, replay = false) {
   const processor = unified().use(remarkParse).use(remarkGfm);
   const element = document.getElementById("target");
   const root = createRoot(element);
@@ -25,6 +25,40 @@ export function installMicroBenchmark(components) {
     const render = (component, textContent, isStreaming = true) => flushSync(() =>
       root.render(createElement(component, { textContent, isStreaming })));
     const stringFor = (length) => tokens.slice(0, length).join("");
+    if (replay) {
+      const highlight = refractor.highlight;
+      const codes = new Map(blocks.map(({ lang, value }, i) => [JSON.stringify([lang, value]), i]));
+      const output = {};
+      let calls;
+      let step = 0;
+      refractor.highlight = function (code, lang) {
+        const index = codes.get(JSON.stringify([lang, code]));
+        if (index !== undefined) calls[index].push(step);
+        return highlight.call(this, code, lang);
+      };
+      try {
+        let baselineMarkup;
+        const prefixes = [...lengths.map(stringFor), full];
+        for (const [name, component] of Object.entries(components)) {
+          calls = blocks.map(() => []);
+          const markup = prefixes.map((text, index) => {
+            step = index + 1;
+            render(component, text, index < lengths.length);
+            return element.innerHTML;
+          });
+          if (baselineMarkup && markup.some((html, i) => html !== baselineMarkup[i])) {
+            throw new Error("Fence replay markup diverged");
+          }
+          baselineMarkup = markup;
+          if (calls.some((steps) => !steps.length)) throw new Error("Missing registered fence calls");
+          output[name] = calls;
+        }
+      } finally {
+        refractor.highlight = highlight;
+        root.unmount();
+      }
+      return { lengths, calls: output, markupMatches: Boolean(components.candidate) };
+    }
     const output = lengths.map((length) => ({
       units: length, characters: stringFor(length).length,
       parseMs: [], referenceRenderMs: [], finalRenderMs: [],

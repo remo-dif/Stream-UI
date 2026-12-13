@@ -1,7 +1,9 @@
 param(
   [Parameter(Mandatory)]
-  [ValidateSet('ablation', 'final')]
-  [string] $Experiment
+  [ValidateSet('ablation', 'final', 'closed-fence')]
+  [string] $Experiment,
+  [string] $FenceReference,
+  [string] $FenceCandidate
 )
 
 $ErrorActionPreference = 'Stop'
@@ -12,6 +14,14 @@ if (-not $initialBranch -or (git status --porcelain)) { throw 'Start on a clean 
 $variant = if ($Experiment -eq 'ablation') { 'ablation-no-throttle' } else { 'c155223' }
 $reference = if ($Experiment -eq 'ablation') { 'c155223' } else { '478c2c4' }
 $prefix = if ($Experiment -eq 'ablation') { 'throttle-ablation' } else { 'final-controlled' }
+$measureArgs = @()
+if ($Experiment -eq 'closed-fence') {
+  if (-not $FenceReference -or -not $FenceCandidate) { throw 'Supply both fence comparison commits' }
+  $reference = $FenceReference
+  $variant = $FenceCandidate
+  $prefix = 'closed-fence'
+  $measureArgs = @('--scenario', 'stream-code')
+}
 foreach ($commit in @($reference, $variant)) {
   git rev-parse --verify ($commit + '^{commit}') | Out-Null
   if ($LASTEXITCODE -ne 0) { throw "Missing commit: $commit" }
@@ -35,7 +45,7 @@ try {
     }
     $env:PERF_LAB_AC_CONFIRMED = '1'
     $env:PERF_LAB_IDLE_CONFIRMED = '0'
-    npm.cmd run measure -- --label $label
+    npm.cmd run measure -- --label $label @measureArgs
     $runExitCode = $LASTEXITCODE
     $folder = Get-ChildItem measurements -Directory |
       Where-Object { $_.Name -match ('^\d+-' + [regex]::Escape("$label-$sha") + '$') } |

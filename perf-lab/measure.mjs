@@ -9,8 +9,12 @@ import { summary } from "./results.mjs";
 
 const git = (...arguments_) => execFileSync("git", arguments_, { encoding: "utf8" }).trim();
 const label = process.argv[3];
-if (process.argv.length !== 4 || process.argv[2] !== "--label" || !/^[a-z0-9][a-z0-9-]*$/.test(label ?? "")) {
-  throw new Error("Usage: npm run measure -- --label <name>");
+const scenarioName = process.argv[5];
+const selected = scenarioName ? scenarios.filter(({ name }) => name === scenarioName) : scenarios;
+if (process.argv[2] !== "--label" || !/^[a-z0-9][a-z0-9-]*$/.test(label ?? "") ||
+    (process.argv.length !== 4 && (process.argv.length !== 6 || process.argv[4] !== "--scenario" || !scenarioName)) ||
+    !selected.length) {
+  throw new Error("Usage: npm run measure -- --label <name> [--scenario <name>]");
 }
 if (git("status", "--porcelain")) throw new Error("Commit working changes before measuring");
 const gitSha = git("rev-parse", "HEAD");
@@ -57,7 +61,7 @@ await withLab(async (browser, headers, controlHeaders) => {
     acPowerEnsured: process.env.PERF_LAB_AC_CONFIRMED === "1",
     idleMachineEnsured: process.env.PERF_LAB_IDLE_CONFIRMED === "1",
   };
-  for (const scenario of scenarios) {
+  for (const scenario of selected) {
     const scenarioRows = [];
     const file = scenario.name + ".repetitions.json";
     for (let repetition = 1; repetition <= 15; repetition++) {
