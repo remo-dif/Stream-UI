@@ -19,8 +19,16 @@ remains a hypothesis.
 
 ## Controlled cumulative repeat
 
-The controlled repeat is pending. The historical comparison above remains
-available while the repeatability check runs.
+All four controlled runs passed every correctness check. The candidate
+reproduced faster first text and less blocking with long history. It also
+reproduced slower first text in prose and stop scenarios and a longer delay
+between server completion and the final text mutation in the code scenario.
+Displayed text rate improved in prose and stop in both pairs. The
+injected-error first-text slowdown separated in only one pair.
+
+All primary metric ranges overlapped between the two runs of each commit.
+See the [controlled comparison](../measurements/final-controlled/comparison.md)
+for all four pairings, raw measurements, and machine-condition records.
 
 ## Measurement limits
 
@@ -54,3 +62,7 @@ metric definitions and comparison rules.
 - [stream-code-microbenchmark](../measurements/stream-code-microbenchmark/summary.md)
 - [stream-code-profiles](../measurements/stream-code-profiles/summary.md)
 - [throttle-ablation](../measurements/throttle-ablation/comparison.md)
+- [03-final-controlled-a1-478c2c4](../measurements/03-final-controlled-a1-478c2c4/summary.md)
+- [10-final-controlled-b1-c155223](../measurements/10-final-controlled-b1-c155223/summary.md)
+- [11-final-controlled-a2-478c2c4](../measurements/11-final-controlled-a2-478c2c4/summary.md)
+- [12-final-controlled-b2-c155223](../measurements/12-final-controlled-b2-c155223/summary.md)
