@@ -1,5 +1,8 @@
 # Optimization log
 
+See [Stream-UI performance results](results.md) for the complete measurement index.
+The sequence resumed after the [memoization repeat](memoization-repeat.md).
+
 Use one change per commit and rerun the documented measurement protocol after
 each commit. Keep unsuccessful results. Compare ranges and classify primary
 metric changes as clear, inconclusive, or worse. If a primary metric is
