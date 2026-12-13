@@ -14,8 +14,10 @@ a replicated improvement in first-text latency for stop and injected error
 when throttling was removed. Its primary blocking metrics showed no
 replicated clear difference. The [source-mapped diagnosis](stream-code-diagnosis.md)
 found that syntax highlighting accounted for the largest sampled share of
-renderer long-task time on both builds. Repeated work on closed code fences
-remains a hypothesis.
+renderer long-task time on both builds. The [closed-fence follow-up](../measurements/closed-fence-replay/comparison.md)
+confirmed repeated highlighting and tested reuse of unchanged highlighted
+blocks. The fix reduced blocking, long tasks, slow frames, and final-text
+delay in both controlled pairs of the code-stream scenario.
 
 ## Controlled cumulative repeat
 

@@ -22,6 +22,10 @@ the application renderer.
    nodes. Next experiment: isolate grammar execution from mounting the
    highlighted DOM on the same prefixes.
 
+The [closed-fence follow-up](../measurements/closed-fence-replay/comparison.md)
+confirmed the first hypothesis with a Prism call count and compared the
+targeted fix in four focused production-browser runs.
+
 The profiling snapshots record AC power and process conditions before and
 after each run. Exclusive machine use remains unconfirmed. Paint and scroll
 cannot be ruled out from the absence of sampled time. The standalone
