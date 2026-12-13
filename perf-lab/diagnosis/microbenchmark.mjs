@@ -29,11 +29,12 @@ function extractRenderer(sha, name) {
   const source = execFileSync("git", ["show", sha + ":components/chat/ChatMessage.tsx"], { encoding: "utf8" });
   const tree = ts.createSourceFile("ChatMessage.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   if (name === "candidate") {
-    return tree.statements.filter((node) =>
+    const renderer = tree.statements.filter((node) =>
       (ts.isFunctionDeclaration(node) && ["hasOpenCodeFence", "AssistantMarkdown"].includes(node.name?.text)) ||
       (ts.isVariableStatement(node) && ["StreamingMarkdownContext", "HighlightedCode", "markdownComponents"]
         .includes(node.declarationList.declarations[0].name.getText(tree))))
-      .map((node) => node.getText(tree)).join("\n") + "\nconst candidate = AssistantMarkdown;";
+      .map((node) => node.getText(tree)).join("\n");
+    return "const candidate = (() => {\n" + renderer + "\nreturn AssistantMarkdown; })();";
   }
   let markdown;
   function visit(node) {
@@ -46,7 +47,8 @@ function extractRenderer(sha, name) {
   if (!markdown) throw new Error("ReactMarkdown JSX not found in " + sha);
   const helper = tree.statements.find((node) =>
     ts.isFunctionDeclaration(node) && node.name?.text === "hasOpenCodeFence")?.getText(tree) ?? "";
-  return helper + "\nfunction " + name + "({ textContent, isStreaming }) { return (" + markdown + "); }";
+  return "const " + name + " = (() => {\n" + helper +
+    "\nreturn function " + name + "({ textContent, isStreaming }) { return (" + markdown + "); }; })();";
 }
 
 const temp = await mkdtemp(join(process.cwd(), "node_modules", ".stream-code-micro-"));
