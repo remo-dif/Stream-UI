@@ -27,20 +27,19 @@ export function installMicroBenchmark(components, replay = false) {
     const stringFor = (length) => tokens.slice(0, length).join("");
     if (replay) {
       const highlight = refractor.highlight;
-      const codes = new Map(blocks.map(({ lang, value }, i) => [JSON.stringify([lang, value]), i]));
+      const codes = [...new Set(blocks.map(({ lang, value }) => JSON.stringify([lang, value])))];
       const output = {};
       let calls;
       let step = 0;
       refractor.highlight = function (code, lang) {
-        const index = codes.get(JSON.stringify([lang, code]));
-        if (index !== undefined) calls[index].push(step);
+        calls.get(JSON.stringify([lang, code]))?.push(step);
         return highlight.call(this, code, lang);
       };
       try {
         let baselineMarkup;
         const prefixes = [...lengths.map(stringFor), full];
         for (const [name, component] of Object.entries(components)) {
-          calls = blocks.map(() => []);
+          calls = new Map(codes.map((code) => [code, []]));
           const markup = prefixes.map((text, index) => {
             step = index + 1;
             render(component, text, index < lengths.length);
@@ -50,8 +49,9 @@ export function installMicroBenchmark(components, replay = false) {
             throw new Error("Fence replay markup diverged");
           }
           baselineMarkup = markup;
-          if (calls.some((steps) => !steps.length)) throw new Error("Missing registered fence calls");
-          output[name] = calls;
+          const trackedCalls = [...calls.values()];
+          if (trackedCalls.some((steps) => !steps.length)) throw new Error("Missing registered fence calls");
+          output[name] = trackedCalls;
         }
       } finally {
         refractor.highlight = highlight;
