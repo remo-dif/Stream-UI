@@ -1,7 +1,7 @@
 "use client";
 
-import { memo, useState } from "react";
-import ReactMarkdown from "react-markdown";
+import { createContext, memo, useContext, useState } from "react";
+import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
@@ -45,6 +45,45 @@ function hasOpenCodeFence(
   const lastLine = markdown.slice(lastLineStart, end).replace(/^(?:[ \t]*>)*[ \t]*/, "");
   const closingFence = /^(\x60{3,}|~{3,})[ \t]*$/.exec(lastLine)?.[1];
   return !closingFence || closingFence[0] !== marker || closingFence.length < length;
+}
+
+const StreamingMarkdownContext = createContext<string | null>(null);
+
+const HighlightedCode = memo(function HighlightedCode({ language, code }: {
+  language: string;
+  code: string;
+}) {
+  return (
+    <SyntaxHighlighter
+      style={oneDark}
+      language={language}
+      PreTag="div"
+      customStyle={{ margin: 0, borderRadius: "0.5rem", fontSize: "0.8rem" }}
+    >
+      {code}
+    </SyntaxHighlighter>
+  );
+});
+
+const markdownComponents: Components = {
+  code: function MarkdownCode({ className, children, ...props }) {
+    const streamingMarkdown = useContext(StreamingMarkdownContext);
+    const language = /language-(\w+)/.exec(className || "")?.[1];
+    if (language && !(streamingMarkdown !== null && hasOpenCodeFence(streamingMarkdown, props.node?.position))) {
+      return <HighlightedCode language={language} code={String(children).replace(/\n$/, "")} />;
+    }
+    return <code className={className} {...props}>{children}</code>;
+  },
+};
+
+function AssistantMarkdown({ textContent, isStreaming }: { textContent: string; isStreaming?: boolean }) {
+  return (
+    <StreamingMarkdownContext.Provider value={isStreaming ? textContent : null}>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+        {textContent}
+      </ReactMarkdown>
+    </StreamingMarkdownContext.Provider>
+  );
 }
 
 /**
@@ -128,35 +167,7 @@ export const ChatMessage = memo(function ChatMessage({
             <p className="whitespace-pre-wrap">{textContent}</p>
           ) : (
             <div className="chat-prose">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  code({ className, children, ...props }) {
-                    const match = /language-(\w+)/.exec(className || "");
-                    const isBlock = match !== null;
-                    return isBlock && !(isStreaming && hasOpenCodeFence(textContent, props.node?.position)) ? (
-                      <SyntaxHighlighter
-                        style={oneDark}
-                        language={match[1]}
-                        PreTag="div"
-                        customStyle={{
-                          margin: 0,
-                          borderRadius: "0.5rem",
-                          fontSize: "0.8rem",
-                        }}
-                      >
-                        {String(children).replace(/\n$/, "")}
-                      </SyntaxHighlighter>
-                    ) : (
-                      <code className={className} {...props}>
-                        {children}
-                      </code>
-                    );
-                  },
-                }}
-              >
-                {textContent}
-              </ReactMarkdown>
+              <AssistantMarkdown textContent={textContent} isStreaming={isStreaming} />
             </div>
           )}
         </div>

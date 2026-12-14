@@ -1,5 +1,7 @@
 # Optimization summary
 
+See [Stream-UI performance results](results.md) for the complete measurement index.
+
 This file preserves the initial memoization decision. See the
 [completed campaign](optimization-campaign.md) for all subsequent steps
 and the final cumulative result.
