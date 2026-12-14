@@ -167,6 +167,11 @@
 }
 
 /* ─── Prose for markdown ─────────────────────────────────────────────────────── */
+.chat-message-offscreen {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 160px;
+}
+
 .chat-prose {
   @apply text-foreground leading-relaxed;
 }

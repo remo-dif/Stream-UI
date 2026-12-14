@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import ReactMarkdown from "react-markdown";
+import { createContext, memo, useContext, useState } from "react";
+import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
@@ -18,6 +18,72 @@ interface ChatMessageProps {
   isStreaming?: boolean;
   tokenUsage?: TokenUsageMetadata | null;
   onRegenerate?: () => void;
+}
+
+function hasOpenCodeFence(
+  markdown: string,
+  position?: {
+    start: { line: number; offset?: number };
+    end: { line: number; offset?: number };
+  },
+) {
+  if (!position) return false;
+  const { start: { offset: start }, end: { offset: end } } = position;
+  if (start === undefined || end === undefined) return false;
+  const fence = /^(\x60{3,}|~{3,})/.exec(markdown.slice(start, start + 3));
+  if (!fence) return false;
+
+  const marker = fence[0][0];
+  let length = 3;
+  while (markdown[start + length] === marker) length++;
+  if (position.start.line === position.end.line) return true;
+
+  const lastLineStart = Math.max(
+    markdown.lastIndexOf("\n", end - 1),
+    markdown.lastIndexOf("\r", end - 1),
+  ) + 1;
+  const lastLine = markdown.slice(lastLineStart, end).replace(/^(?:[ \t]*>)*[ \t]*/, "");
+  const closingFence = /^(\x60{3,}|~{3,})[ \t]*$/.exec(lastLine)?.[1];
+  return !closingFence || closingFence[0] !== marker || closingFence.length < length;
+}
+
+const StreamingMarkdownContext = createContext<string | null>(null);
+
+const HighlightedCode = memo(function HighlightedCode({ language, code }: {
+  language: string;
+  code: string;
+}) {
+  return (
+    <SyntaxHighlighter
+      style={oneDark}
+      language={language}
+      PreTag="div"
+      customStyle={{ margin: 0, borderRadius: "0.5rem", fontSize: "0.8rem" }}
+    >
+      {code}
+    </SyntaxHighlighter>
+  );
+});
+
+const markdownComponents: Components = {
+  code: function MarkdownCode({ className, children, ...props }) {
+    const streamingMarkdown = useContext(StreamingMarkdownContext);
+    const language = /language-(\w+)/.exec(className || "")?.[1];
+    if (language && !(streamingMarkdown !== null && hasOpenCodeFence(streamingMarkdown, props.node?.position))) {
+      return <HighlightedCode language={language} code={String(children).replace(/\n$/, "")} />;
+    }
+    return <code className={className} {...props}>{children}</code>;
+  },
+};
+
+function AssistantMarkdown({ textContent, isStreaming }: { textContent: string; isStreaming?: boolean }) {
+  return (
+    <StreamingMarkdownContext.Provider value={isStreaming ? textContent : null}>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+        {textContent}
+      </ReactMarkdown>
+    </StreamingMarkdownContext.Provider>
+  );
 }
 
 /**
@@ -39,7 +105,7 @@ interface ChatMessageProps {
  * @param {TokenUsageMetadata} tokenUsage - Metadata about tokens consumed by this message.
  * @param {() => void} onRegenerate - Callback to trigger a regeneration of this message.
  */
-export function ChatMessage({
+export const ChatMessage = memo(function ChatMessage({
   message,
   isLast,
   isStreaming,
@@ -67,6 +133,7 @@ export function ChatMessage({
       className={cn(
         "group flex items-end gap-3 px-4 py-2 animate-fade-in",
         isUser ? "flex-row-reverse" : "flex-row",
+        !isLast && "chat-message-offscreen",
       )}
     >
       {/* Avatar */}
@@ -100,35 +167,7 @@ export function ChatMessage({
             <p className="whitespace-pre-wrap">{textContent}</p>
           ) : (
             <div className="chat-prose">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  code({ className, children, ...props }) {
-                    const match = /language-(\w+)/.exec(className || "");
-                    const isBlock = match !== null;
-                    return isBlock ? (
-                      <SyntaxHighlighter
-                        style={oneDark}
-                        language={match[1]}
-                        PreTag="div"
-                        customStyle={{
-                          margin: 0,
-                          borderRadius: "0.5rem",
-                          fontSize: "0.8rem",
-                        }}
-                      >
-                        {String(children).replace(/\n$/, "")}
-                      </SyntaxHighlighter>
-                    ) : (
-                      <code className={className} {...props}>
-                        {children}
-                      </code>
-                    );
-                  },
-                }}
-              >
-                {textContent}
-              </ReactMarkdown>
+              <AssistantMarkdown textContent={textContent} isStreaming={isStreaming} />
             </div>
           )}
         </div>
@@ -175,4 +214,4 @@ export function ChatMessage({
       </div>
     </div>
   );
-}
+});

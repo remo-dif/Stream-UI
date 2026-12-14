@@ -1,0 +1,665 @@
+{
+  "gitSha": "b0f95b3297ed23ffc4f37050ccf1ad636cca701d",
+  "method": "initial HTML script sources",
+  "routes": {
+    "/_not-found": {
+      "rawBytes": 613786,
+      "gzipBytes": 189543,
+      "assets": [
+        {
+          "name": "static/chunks/4bd1b696-6349a3b4e982dbbd.js",
+          "rawBytes": 204658,
+          "gzipBytes": 64305
+        },
+        {
+          "name": "static/chunks/500-4b881be7122d00b1.js",
+          "rawBytes": 7757,
+          "gzipBytes": 3289
+        },
+        {
+          "name": "static/chunks/794-46d8711bb767d558.js",
+          "rawBytes": 245088,
+          "gzipBytes": 67805
+        },
+        {
+          "name": "static/chunks/990-f3cc2478b6002649.js",
+          "rawBytes": 32771,
+          "gzipBytes": 9227
+        },
+        {
+          "name": "static/chunks/app/global-error-7ce9c44a25c3dc86.js",
+          "rawBytes": 2826,
+          "gzipBytes": 1400
+        },
+        {
+          "name": "static/chunks/app/layout-4382631339ab6f1a.js",
+          "rawBytes": 3926,
+          "gzipBytes": 1711
+        },
+        {
+          "name": "static/chunks/app/not-found-e83c112e2a37212d.js",
+          "rawBytes": 186,
+          "gzipBytes": 163
+        },
+        {
+          "name": "static/chunks/main-app-f100e609476af19f.js",
+          "rawBytes": 481,
+          "gzipBytes": 225
+        },
+        {
+          "name": "static/chunks/polyfills-42372ed130431b0a.js",
+          "rawBytes": 112594,
+          "gzipBytes": 39627
+        },
+        {
+          "name": "static/chunks/webpack-3bf70808324351ba.js",
+          "rawBytes": 3499,
+          "gzipBytes": 1791
+        }
+      ]
+    },
+    "/admin": {
+      "rawBytes": 880876,
+      "gzipBytes": 265087,
+      "assets": [
+        {
+          "name": "static/chunks/409-23ebc6a0f6471ebb.js",
+          "rawBytes": 20119,
+          "gzipBytes": 6773
+        },
+        {
+          "name": "static/chunks/413-701d045f725a1fc1.js",
+          "rawBytes": 205739,
+          "gzipBytes": 54835
+        },
+        {
+          "name": "static/chunks/4bd1b696-6349a3b4e982dbbd.js",
+          "rawBytes": 204658,
+          "gzipBytes": 64305
+        },
+        {
+          "name": "static/chunks/500-4b881be7122d00b1.js",
+          "rawBytes": 7757,
+          "gzipBytes": 3289
+        },
+        {
+          "name": "static/chunks/609-3def10401e8c2815.js",
+          "rawBytes": 25089,
+          "gzipBytes": 8352
+        },
+        {
+          "name": "static/chunks/794-46d8711bb767d558.js",
+          "rawBytes": 245088,
+          "gzipBytes": 67805
+        },
+        {
+          "name": "static/chunks/990-f3cc2478b6002649.js",
+          "rawBytes": 32771,
+          "gzipBytes": 9227
+        },
+        {
+          "name": "static/chunks/app/admin/layout-4de743ce6fd66852.js",
+          "rawBytes": 377,
+          "gzipBytes": 289
+        },
+        {
+          "name": "static/chunks/app/admin/page-9ea8fbbce133110f.js",
+          "rawBytes": 15766,
+          "gzipBytes": 5295
+        },
+        {
+          "name": "static/chunks/app/global-error-7ce9c44a25c3dc86.js",
+          "rawBytes": 2826,
+          "gzipBytes": 1400
+        },
+        {
+          "name": "static/chunks/app/layout-4382631339ab6f1a.js",
+          "rawBytes": 3926,
+          "gzipBytes": 1711
+        },
+        {
+          "name": "static/chunks/app/not-found-e83c112e2a37212d.js",
+          "rawBytes": 186,
+          "gzipBytes": 163
+        },
+        {
+          "name": "static/chunks/main-app-f100e609476af19f.js",
+          "rawBytes": 481,
+          "gzipBytes": 225
+        },
+        {
+          "name": "static/chunks/polyfills-42372ed130431b0a.js",
+          "rawBytes": 112594,
+          "gzipBytes": 39627
+        },
+        {
+          "name": "static/chunks/webpack-3bf70808324351ba.js",
+          "rawBytes": 3499,
+          "gzipBytes": 1791
+        }
+      ]
+    },
+    "/chat/[conversationId]": {
+      "rawBytes": 2068169,
+      "gzipBytes": 634538,
+      "assets": [
+        {
+          "name": "static/chunks/287-dd8380002aaac62a.js",
+          "rawBytes": 1136984,
+          "gzipBytes": 358028
+        },
+        {
+          "name": "static/chunks/409-23ebc6a0f6471ebb.js",
+          "rawBytes": 20119,
+          "gzipBytes": 6773
+        },
+        {
+          "name": "static/chunks/413-701d045f725a1fc1.js",
+          "rawBytes": 205739,
+          "gzipBytes": 54835
+        },
+        {
+          "name": "static/chunks/4bd1b696-6349a3b4e982dbbd.js",
+          "rawBytes": 204658,
+          "gzipBytes": 64305
+        },
+        {
+          "name": "static/chunks/500-4b881be7122d00b1.js",
+          "rawBytes": 7757,
+          "gzipBytes": 3289
+        },
+        {
+          "name": "static/chunks/609-3def10401e8c2815.js",
+          "rawBytes": 25089,
+          "gzipBytes": 8352
+        },
+        {
+          "name": "static/chunks/794-46d8711bb767d558.js",
+          "rawBytes": 245088,
+          "gzipBytes": 67805
+        },
+        {
+          "name": "static/chunks/990-f3cc2478b6002649.js",
+          "rawBytes": 32771,
+          "gzipBytes": 9227
+        },
+        {
+          "name": "static/chunks/app/chat/[conversationId]/page-20dabd706cb6999c.js",
+          "rawBytes": 21419,
+          "gzipBytes": 7703
+        },
+        {
+          "name": "static/chunks/app/chat/layout-c21d9b7c8d62bd9d.js",
+          "rawBytes": 496,
+          "gzipBytes": 374
+        },
+        {
+          "name": "static/chunks/app/global-error-7ce9c44a25c3dc86.js",
+          "rawBytes": 2826,
+          "gzipBytes": 1400
+        },
+        {
+          "name": "static/chunks/app/layout-4382631339ab6f1a.js",
+          "rawBytes": 3926,
+          "gzipBytes": 1711
+        },
+        {
+          "name": "static/chunks/app/not-found-e83c112e2a37212d.js",
+          "rawBytes": 186,
+          "gzipBytes": 163
+        },
+        {
+          "name": "static/chunks/ba12c10f-c75aeb37cae8ea2b.js",
+          "rawBytes": 44537,
+          "gzipBytes": 8930
+        },
+        {
+          "name": "static/chunks/main-app-f100e609476af19f.js",
+          "rawBytes": 481,
+          "gzipBytes": 225
+        },
+        {
+          "name": "static/chunks/polyfills-42372ed130431b0a.js",
+          "rawBytes": 112594,
+          "gzipBytes": 39627
+        },
+        {
+          "name": "static/chunks/webpack-3bf70808324351ba.js",
+          "rawBytes": 3499,
+          "gzipBytes": 1791
+        }
+      ]
+    },
+    "/chat": {
+      "rawBytes": 873202,
+      "gzipBytes": 263071,
+      "assets": [
+        {
+          "name": "static/chunks/409-23ebc6a0f6471ebb.js",
+          "rawBytes": 20119,
+          "gzipBytes": 6773
+        },
+        {
+          "name": "static/chunks/413-701d045f725a1fc1.js",
+          "rawBytes": 205739,
+          "gzipBytes": 54835
+        },
+        {
+          "name": "static/chunks/4bd1b696-6349a3b4e982dbbd.js",
+          "rawBytes": 204658,
+          "gzipBytes": 64305
+        },
+        {
+          "name": "static/chunks/500-4b881be7122d00b1.js",
+          "rawBytes": 7757,
+          "gzipBytes": 3289
+        },
+        {
+          "name": "static/chunks/609-3def10401e8c2815.js",
+          "rawBytes": 25089,
+          "gzipBytes": 8352
+        },
+        {
+          "name": "static/chunks/794-46d8711bb767d558.js",
+          "rawBytes": 245088,
+          "gzipBytes": 67805
+        },
+        {
+          "name": "static/chunks/990-f3cc2478b6002649.js",
+          "rawBytes": 32771,
+          "gzipBytes": 9227
+        },
+        {
+          "name": "static/chunks/app/chat/layout-c21d9b7c8d62bd9d.js",
+          "rawBytes": 496,
+          "gzipBytes": 374
+        },
+        {
+          "name": "static/chunks/app/chat/page-a9dc69a784bfb9dc.js",
+          "rawBytes": 7973,
+          "gzipBytes": 3194
+        },
+        {
+          "name": "static/chunks/app/global-error-7ce9c44a25c3dc86.js",
+          "rawBytes": 2826,
+          "gzipBytes": 1400
+        },
+        {
+          "name": "static/chunks/app/layout-4382631339ab6f1a.js",
+          "rawBytes": 3926,
+          "gzipBytes": 1711
+        },
+        {
+          "name": "static/chunks/app/not-found-e83c112e2a37212d.js",
+          "rawBytes": 186,
+          "gzipBytes": 163
+        },
+        {
+          "name": "static/chunks/main-app-f100e609476af19f.js",
+          "rawBytes": 481,
+          "gzipBytes": 225
+        },
+        {
+          "name": "static/chunks/polyfills-42372ed130431b0a.js",
+          "rawBytes": 112594,
+          "gzipBytes": 39627
+        },
+        {
+          "name": "static/chunks/webpack-3bf70808324351ba.js",
+          "rawBytes": 3499,
+          "gzipBytes": 1791
+        }
+      ]
+    },
+    "/dashboard": {
+      "rawBytes": 1288061,
+      "gzipBytes": 378022,
+      "assets": [
+        {
+          "name": "static/chunks/409-23ebc6a0f6471ebb.js",
+          "rawBytes": 20119,
+          "gzipBytes": 6773
+        },
+        {
+          "name": "static/chunks/413-701d045f725a1fc1.js",
+          "rawBytes": 205739,
+          "gzipBytes": 54835
+        },
+        {
+          "name": "static/chunks/462-88f98e0334b1ffc9.js",
+          "rawBytes": 406820,
+          "gzipBytes": 113015
+        },
+        {
+          "name": "static/chunks/4bd1b696-6349a3b4e982dbbd.js",
+          "rawBytes": 204658,
+          "gzipBytes": 64305
+        },
+        {
+          "name": "static/chunks/500-4b881be7122d00b1.js",
+          "rawBytes": 7757,
+          "gzipBytes": 3289
+        },
+        {
+          "name": "static/chunks/609-3def10401e8c2815.js",
+          "rawBytes": 25089,
+          "gzipBytes": 8352
+        },
+        {
+          "name": "static/chunks/794-46d8711bb767d558.js",
+          "rawBytes": 245088,
+          "gzipBytes": 67805
+        },
+        {
+          "name": "static/chunks/990-f3cc2478b6002649.js",
+          "rawBytes": 32771,
+          "gzipBytes": 9227
+        },
+        {
+          "name": "static/chunks/app/dashboard/layout-5cb1cd97ab472f1d.js",
+          "rawBytes": 389,
+          "gzipBytes": 297
+        },
+        {
+          "name": "static/chunks/app/dashboard/page-4c947a8004a28150.js",
+          "rawBytes": 16119,
+          "gzipBytes": 5207
+        },
+        {
+          "name": "static/chunks/app/global-error-7ce9c44a25c3dc86.js",
+          "rawBytes": 2826,
+          "gzipBytes": 1400
+        },
+        {
+          "name": "static/chunks/app/layout-4382631339ab6f1a.js",
+          "rawBytes": 3926,
+          "gzipBytes": 1711
+        },
+        {
+          "name": "static/chunks/app/not-found-e83c112e2a37212d.js",
+          "rawBytes": 186,
+          "gzipBytes": 163
+        },
+        {
+          "name": "static/chunks/main-app-f100e609476af19f.js",
+          "rawBytes": 481,
+          "gzipBytes": 225
+        },
+        {
+          "name": "static/chunks/polyfills-42372ed130431b0a.js",
+          "rawBytes": 112594,
+          "gzipBytes": 39627
+        },
+        {
+          "name": "static/chunks/webpack-3bf70808324351ba.js",
+          "rawBytes": 3499,
+          "gzipBytes": 1791
+        }
+      ]
+    },
+    "/jobs": {
+      "rawBytes": 879655,
+      "gzipBytes": 265021,
+      "assets": [
+        {
+          "name": "static/chunks/409-23ebc6a0f6471ebb.js",
+          "rawBytes": 20119,
+          "gzipBytes": 6773
+        },
+        {
+          "name": "static/chunks/413-701d045f725a1fc1.js",
+          "rawBytes": 205739,
+          "gzipBytes": 54835
+        },
+        {
+          "name": "static/chunks/4bd1b696-6349a3b4e982dbbd.js",
+          "rawBytes": 204658,
+          "gzipBytes": 64305
+        },
+        {
+          "name": "static/chunks/500-4b881be7122d00b1.js",
+          "rawBytes": 7757,
+          "gzipBytes": 3289
+        },
+        {
+          "name": "static/chunks/609-3def10401e8c2815.js",
+          "rawBytes": 25089,
+          "gzipBytes": 8352
+        },
+        {
+          "name": "static/chunks/794-46d8711bb767d558.js",
+          "rawBytes": 245088,
+          "gzipBytes": 67805
+        },
+        {
+          "name": "static/chunks/990-f3cc2478b6002649.js",
+          "rawBytes": 32771,
+          "gzipBytes": 9227
+        },
+        {
+          "name": "static/chunks/app/global-error-7ce9c44a25c3dc86.js",
+          "rawBytes": 2826,
+          "gzipBytes": 1400
+        },
+        {
+          "name": "static/chunks/app/jobs/layout-cba75784e3a55540.js",
+          "rawBytes": 384,
+          "gzipBytes": 295
+        },
+        {
+          "name": "static/chunks/app/jobs/page-4fb8916c1f0c4b80.js",
+          "rawBytes": 14538,
+          "gzipBytes": 5223
+        },
+        {
+          "name": "static/chunks/app/layout-4382631339ab6f1a.js",
+          "rawBytes": 3926,
+          "gzipBytes": 1711
+        },
+        {
+          "name": "static/chunks/app/not-found-e83c112e2a37212d.js",
+          "rawBytes": 186,
+          "gzipBytes": 163
+        },
+        {
+          "name": "static/chunks/main-app-f100e609476af19f.js",
+          "rawBytes": 481,
+          "gzipBytes": 225
+        },
+        {
+          "name": "static/chunks/polyfills-42372ed130431b0a.js",
+          "rawBytes": 112594,
+          "gzipBytes": 39627
+        },
+        {
+          "name": "static/chunks/webpack-3bf70808324351ba.js",
+          "rawBytes": 3499,
+          "gzipBytes": 1791
+        }
+      ]
+    },
+    "/login": {
+      "rawBytes": 856113,
+      "gzipBytes": 257303,
+      "assets": [
+        {
+          "name": "static/chunks/409-23ebc6a0f6471ebb.js",
+          "rawBytes": 20119,
+          "gzipBytes": 6773
+        },
+        {
+          "name": "static/chunks/413-701d045f725a1fc1.js",
+          "rawBytes": 205739,
+          "gzipBytes": 54835
+        },
+        {
+          "name": "static/chunks/4bd1b696-6349a3b4e982dbbd.js",
+          "rawBytes": 204658,
+          "gzipBytes": 64305
+        },
+        {
+          "name": "static/chunks/500-4b881be7122d00b1.js",
+          "rawBytes": 7757,
+          "gzipBytes": 3289
+        },
+        {
+          "name": "static/chunks/794-46d8711bb767d558.js",
+          "rawBytes": 245088,
+          "gzipBytes": 67805
+        },
+        {
+          "name": "static/chunks/990-f3cc2478b6002649.js",
+          "rawBytes": 32771,
+          "gzipBytes": 9227
+        },
+        {
+          "name": "static/chunks/app/global-error-7ce9c44a25c3dc86.js",
+          "rawBytes": 2826,
+          "gzipBytes": 1400
+        },
+        {
+          "name": "static/chunks/app/layout-4382631339ab6f1a.js",
+          "rawBytes": 3926,
+          "gzipBytes": 1711
+        },
+        {
+          "name": "static/chunks/app/login/page-2387942f48e4e9e3.js",
+          "rawBytes": 16469,
+          "gzipBytes": 6152
+        },
+        {
+          "name": "static/chunks/app/not-found-e83c112e2a37212d.js",
+          "rawBytes": 186,
+          "gzipBytes": 163
+        },
+        {
+          "name": "static/chunks/main-app-f100e609476af19f.js",
+          "rawBytes": 481,
+          "gzipBytes": 225
+        },
+        {
+          "name": "static/chunks/polyfills-42372ed130431b0a.js",
+          "rawBytes": 112594,
+          "gzipBytes": 39627
+        },
+        {
+          "name": "static/chunks/webpack-3bf70808324351ba.js",
+          "rawBytes": 3499,
+          "gzipBytes": 1791
+        }
+      ]
+    },
+    "/": {
+      "rawBytes": 566320,
+      "gzipBytes": 173753,
+      "assets": [
+        {
+          "name": "static/chunks/4bd1b696-6349a3b4e982dbbd.js",
+          "rawBytes": 204658,
+          "gzipBytes": 64305
+        },
+        {
+          "name": "static/chunks/794-46d8711bb767d558.js",
+          "rawBytes": 245088,
+          "gzipBytes": 67805
+        },
+        {
+          "name": "static/chunks/main-app-f100e609476af19f.js",
+          "rawBytes": 481,
+          "gzipBytes": 225
+        },
+        {
+          "name": "static/chunks/polyfills-42372ed130431b0a.js",
+          "rawBytes": 112594,
+          "gzipBytes": 39627
+        },
+        {
+          "name": "static/chunks/webpack-3bf70808324351ba.js",
+          "rawBytes": 3499,
+          "gzipBytes": 1791
+        }
+      ]
+    },
+    "/settings": {
+      "rawBytes": 880369,
+      "gzipBytes": 264993,
+      "assets": [
+        {
+          "name": "static/chunks/409-23ebc6a0f6471ebb.js",
+          "rawBytes": 20119,
+          "gzipBytes": 6773
+        },
+        {
+          "name": "static/chunks/413-701d045f725a1fc1.js",
+          "rawBytes": 205739,
+          "gzipBytes": 54835
+        },
+        {
+          "name": "static/chunks/4bd1b696-6349a3b4e982dbbd.js",
+          "rawBytes": 204658,
+          "gzipBytes": 64305
+        },
+        {
+          "name": "static/chunks/500-4b881be7122d00b1.js",
+          "rawBytes": 7757,
+          "gzipBytes": 3289
+        },
+        {
+          "name": "static/chunks/609-3def10401e8c2815.js",
+          "rawBytes": 25089,
+          "gzipBytes": 8352
+        },
+        {
+          "name": "static/chunks/794-46d8711bb767d558.js",
+          "rawBytes": 245088,
+          "gzipBytes": 67805
+        },
+        {
+          "name": "static/chunks/990-f3cc2478b6002649.js",
+          "rawBytes": 32771,
+          "gzipBytes": 9227
+        },
+        {
+          "name": "static/chunks/app/global-error-7ce9c44a25c3dc86.js",
+          "rawBytes": 2826,
+          "gzipBytes": 1400
+        },
+        {
+          "name": "static/chunks/app/layout-4382631339ab6f1a.js",
+          "rawBytes": 3926,
+          "gzipBytes": 1711
+        },
+        {
+          "name": "static/chunks/app/not-found-e83c112e2a37212d.js",
+          "rawBytes": 186,
+          "gzipBytes": 163
+        },
+        {
+          "name": "static/chunks/app/settings/layout-c5a9c618c292230d.js",
+          "rawBytes": 382,
+          "gzipBytes": 292
+        },
+        {
+          "name": "static/chunks/app/settings/page-087f9d33f4ba54ed.js",
+          "rawBytes": 15254,
+          "gzipBytes": 5198
+        },
+        {
+          "name": "static/chunks/main-app-f100e609476af19f.js",
+          "rawBytes": 481,
+          "gzipBytes": 225
+        },
+        {
+          "name": "static/chunks/polyfills-42372ed130431b0a.js",
+          "rawBytes": 112594,
+          "gzipBytes": 39627
+        },
+        {
+          "name": "static/chunks/webpack-3bf70808324351ba.js",
+          "rawBytes": 3499,
+          "gzipBytes": 1791
+        }
+      ]
+    }
+  }
+}

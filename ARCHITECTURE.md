@@ -21,7 +21,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│  Browser (Next.js 15 + React 19)                                    │
+│  Browser (Next.js 16 + React 19)                                    │
 │  ┌─────────────┐  ┌──────────────┐  ┌──────────────┐               │
 │  │  useChat    │  │  Dashboard   │  │  Admin Panel │               │
 │  │  @ai-sdk/   │  │  (Recharts)  │  │  (RBAC)      │               │
@@ -66,7 +66,7 @@
 
 ## Frontend Architecture Decisions
 
-### Why Next.js 15 App Router
+### Why Next.js 16 App Router
 
 - **Streaming-first**: App Router treats HTTP streams as first-class. `route.ts` handlers can pipe NestJS SSE directly to the browser with zero buffering.
 - **Co-location**: Each feature owns its `page.tsx`, `layout.tsx`, and `loading.tsx` in a single directory. No barrel-file hell.
@@ -253,8 +253,8 @@ Token counters    → Redis INCR (atomic, no DB write per token)
 
 ### Cost optimisation levers
 
-1. **Prompt caching**: Use Anthropic's prompt caching for system prompts shared across tenant users (90% cost reduction on repeated tokens).
-2. **Model routing**: Route simple queries to `claude-haiku` (20x cheaper), complex ones to `claude-sonnet`.
+1. **Prompt caching**: Evaluate provider prompt caching for repeated system prompts.
+2. **Model routing**: Evaluate routing simpler queries to lower-cost models.
 3. **Quota enforcement**: `QuotaGuard` in NestJS hard-stops requests before they hit Anthropic when the monthly limit is reached.
 4. **Token counting**: Count tokens client-side (via `@anthropic-ai/tokenizer`) before submitting to catch accidental very-long prompts.
 

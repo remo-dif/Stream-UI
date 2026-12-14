@@ -1,0 +1,3085 @@
+{
+  "original": "c155223",
+  "sha": "fdd3c1bf53ea68bb64c0f286cd8ac20e817c0fd2",
+  "repetition": 3,
+  "samplingIntervalUs": 1000,
+  "traceCategories": [
+    "devtools.timeline",
+    "disabled-by-default-devtools.timeline",
+    "blink.user_timing"
+  ],
+  "throttle": 4,
+  "scenario": {
+    "name": "stream-code",
+    "profile": "code",
+    "firstChunkMs": 200,
+    "tokensPerSecond": 60,
+    "tokensPerChunk": 4,
+    "totalTokens": 800,
+    "seed": 42,
+    "errorAfterChunks": null,
+    "abortAfterChunks": null,
+    "conversationId": "empty",
+    "typingText": "",
+    "typingIntervalMs": 100,
+    "stopAfterMs": null
+  },
+  "chromium": "159.0.8154.6",
+  "metrics": {
+    "firstTextMs": 352.90000000596046,
+    "displayedCharsPerSecond": 228.46596663272723,
+    "lastTextAfterServerMs": 1832.800048828125,
+    "longTaskCount": 65,
+    "blockingMs": 10065,
+    "framesAbove50Ms": 54,
+    "heapBytes": 11783604
+  },
+  "correctness": {
+    "passed": true,
+    "state": true,
+    "typed": "",
+    "banner": false,
+    "displayedTextMatches": true,
+    "codeMatches": true,
+    "expectedCharacters": 2896,
+    "displayedCharacters": 2896
+  },
+  "attribution": {
+    "longTaskUs": 13354614,
+    "coveredUs": 13334027,
+    "unattributedUs": 20587,
+    "selfUs": {
+      "unmapped": 675901,
+      "markdownParsing": 546870,
+      "frameworkOrOther": 202117,
+      "syntaxHighlighting": 9493246,
+      "reactRendering": 1193541,
+      "styleAndLayout": 1025640,
+      "garbageCollection": 196712
+    },
+    "inclusiveUs": {
+      "unmapped": 13334027,
+      "markdownParsing": 568564,
+      "reactRendering": 12027581,
+      "frameworkOrOther": 216814,
+      "syntaxHighlighting": 9816916,
+      "styleAndLayout": 1025640,
+      "garbageCollection": 196712
+    }
+  },
+  "machineConditions": {
+    "before": {
+      "date": "2026-12-07T13:11:28.1380249+01:00",
+      "acOnline": true,
+      "acSleepDisabled": true,
+      "screenSaverDisabled": true,
+      "browsers": [],
+      "labListeners": [],
+      "sampleMs": 792,
+      "topCpu": [
+        {
+          "name": "svchost",
+          "id": 3200,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3208,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3020,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3152,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3268,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3488,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3496,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3280,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3288,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 2492,
+          "sampledCpuSeconds": 0
+        }
+      ],
+      "processes": [
+        {
+          "name": "AacAmbientLighting",
+          "id": 4092,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AcPowerNotification",
+          "id": 22440,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AdobeCollabSync",
+          "id": 14800,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AdobeCollabSync",
+          "id": 25768,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AggregatorHost",
+          "id": 10332,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "AppActions",
+          "id": 5016,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ApplicationFrameHost",
+          "id": 19604,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ArmouryCrate",
+          "id": 26400,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ArmouryCrate.Service",
+          "id": 6864,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ArmouryCrate.UserSessionHelper",
+          "id": 23348,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ArmouryCrateControlInterface",
+          "id": 6316,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ArmourySocketServer",
+          "id": 3676,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "armsvc",
+          "id": 6340,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "asus_framework",
+          "id": 13092,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "asus_framework",
+          "id": 23020,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "asus_framework",
+          "id": 26532,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ASUS_WDL_Helper",
+          "id": 9528,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AsusAppService",
+          "id": 6392,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "AsusCertService",
+          "id": 4828,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "AsusHotkey",
+          "id": 29416,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "AsusOptimization",
+          "id": 5808,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "AsusOptimizationStartupTask",
+          "id": 24084,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AsusOSD",
+          "id": 12680,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AsusPTPService",
+          "id": 6348,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ASUSSmartDisplayControl",
+          "id": 25756,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AsusSoftwareManager",
+          "id": 6356,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "AsusSoftwareManagerAgent",
+          "id": 27128,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AsusSwitch",
+          "id": 6332,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "AsusSystemAnalysis",
+          "id": 6372,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "AsusSystemDiagnosis",
+          "id": 6364,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "BraveCrashHandler",
+          "id": 21440,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "BraveCrashHandler64",
+          "id": 21464,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ChatGPT",
+          "id": 9212,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 10532,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 11376,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 14400,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 17160,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 19536,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 22644,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 22688,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 25128,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 27468,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 28824,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 10304,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 12428,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 13972,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 19020,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 21016,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 21184,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 22120,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 22648,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 23436,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 25212,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 25968,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "codex",
+          "id": 11152,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "codex",
+          "id": 22928,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "codex-code-mode-host",
+          "id": 21116,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "codex-computer-use-swift",
+          "id": 3120,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "codex-windows-sandbox-service",
+          "id": 16232,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "conhost",
+          "id": 3476,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 3620,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 3860,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 6664,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 9260,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "conhost",
+          "id": 10008,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 10104,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 10756,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "conhost",
+          "id": 13944,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 15164,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 15560,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 17592,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 18476,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 18772,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "conhost",
+          "id": 22576,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 22596,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 24092,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 26536,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 27212,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 27840,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 28924,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "CrossDeviceResume",
+          "id": 25152,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "CrossDeviceService",
+          "id": 16928,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "csrss",
+          "id": 1908,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "csrss",
+          "id": 18556,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ctfmon",
+          "id": 4228,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "dasHost",
+          "id": 4428,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "DAX3API",
+          "id": 6528,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "DAX3API",
+          "id": 28612,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "DefenderAiPlatformHost",
+          "id": 6480,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "DefenderSessionHelper",
+          "id": 18352,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "dwm",
+          "id": 22828,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "explorer",
+          "id": 22136,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "fontdrvhost",
+          "id": 2180,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "fontdrvhost",
+          "id": 15624,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "GameInputRedistService",
+          "id": 6440,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "GameSDK",
+          "id": 6472,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "gamingservices",
+          "id": 7620,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "gamingservicesnet",
+          "id": 7692,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "git",
+          "id": 10428,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "git",
+          "id": 13884,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "HidHideWatchdog",
+          "id": 6380,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "Idle",
+          "id": 0,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "Intel_PIE_Service",
+          "id": 9148,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "IntelAudioService",
+          "id": 6496,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "IntelCpHDCPSvc",
+          "id": 3464,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "IntelGraphicsSoftware.Service",
+          "id": 21744,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "IntelGraphicsSoftware.Service.Graphics",
+          "id": 11616,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ipf_helper",
+          "id": 17520,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ipf_uf",
+          "id": 6728,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ipfsvc",
+          "id": 6612,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "jhi_service",
+          "id": 6512,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "LightingService",
+          "id": 6900,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "LockApp",
+          "id": 8980,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "LsaIso",
+          "id": 988,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "lsass",
+          "id": 1320,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "Memory Compression",
+          "id": 4268,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "MicrosoftSecurityApp",
+          "id": 24076,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "MicrosoftStartFeedProvider",
+          "id": 15268,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "MpDefenderCoreService",
+          "id": 6600,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "msedgewebview2",
+          "id": 4048,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "msedgewebview2",
+          "id": 5756,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "msedgewebview2",
+          "id": 12072,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "msedgewebview2",
+          "id": 13980,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "msedgewebview2",
+          "id": 16660,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "msedgewebview2",
+          "id": 29520,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "MsMpEng",
+          "id": 6932,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "NisSrv",
+          "id": 20492,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "node",
+          "id": 2416,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 2788,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 4604,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 6576,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 11132,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 13448,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 14544,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 15612,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 16308,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 21072,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 21652,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 24732,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 25800,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 26380,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 28292,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node_repl",
+          "id": 8440,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node_repl",
+          "id": 10564,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node_repl",
+          "id": 14276,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node_repl",
+          "id": 19300,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "nvcontainer",
+          "id": 5596,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "nvcontainer",
+          "id": 6692,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "nvcontainer",
+          "id": 23568,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "NVDisplay.Container",
+          "id": 4776,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "NVDisplay.Container",
+          "id": 9588,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "OfficeClickToRun",
+          "id": 28020,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "PhoneExperienceHost",
+          "id": 16072,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "powershell",
+          "id": 20280,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "PresentMonService",
+          "id": 18884,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "pwsh",
+          "id": 23244,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "Registry",
+          "id": 328,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ROGLiveService",
+          "id": 6880,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "RstMwService",
+          "id": 6748,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "RtkAudUService64",
+          "id": 6820,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "RtkAudUService64",
+          "id": 22060,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "RtkAudUService64",
+          "id": 29044,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "rundll32",
+          "id": 2144,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "RuntimeBroker",
+          "id": 5000,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "RuntimeBroker",
+          "id": 12924,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "RuntimeBroker",
+          "id": 18764,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "RuntimeBroker",
+          "id": 19852,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "RuntimeBroker",
+          "id": 23324,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "SearchHost",
+          "id": 25340,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "SearchIndexer",
+          "id": 23232,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "Secure System",
+          "id": 288,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "SecurityHealthService",
+          "id": 20524,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "SecurityHealthSystray",
+          "id": 22464,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "services",
+          "id": 1312,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ShellExperienceHost",
+          "id": 19844,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ShellHost",
+          "id": 18304,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "sihost",
+          "id": 10568,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "smss",
+          "id": 1008,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "spoolsv",
+          "id": 5308,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "StartMenuExperienceHost",
+          "id": 14292,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 960,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 2148,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 2284,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 2328,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 2492,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 2496,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 2932,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 2964,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 2976,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 2996,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3008,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3020,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3152,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3200,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3208,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3268,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3280,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3288,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3488,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3496,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3504,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3800,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4120,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4144,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4156,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4296,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4344,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4412,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4484,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4500,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4580,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4616,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4836,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4868,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4912,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4940,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4952,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5060,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5076,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5084,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5220,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5300,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5384,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5420,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5436,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5632,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5764,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5820,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5908,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 6168,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 6276,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 6412,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 6420,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 6464,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 6520,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 6548,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 6872,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 7024,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 7040,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 7300,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 7416,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 7808,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 8744,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 9560,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 10632,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 11324,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 12448,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 12720,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 12896,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 13340,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 13928,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 14752,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 14888,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 15944,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 16060,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 16096,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 17092,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 18308,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 22476,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 23808,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 24244,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 25724,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 27172,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 27516,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 27644,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 27896,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "System",
+          "id": 4,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "SystemSettings",
+          "id": 7668,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "TabTip",
+          "id": 23928,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "taskhostw",
+          "id": 18440,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "TbtP2pShortcutService",
+          "id": 6888,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "TextInputHost",
+          "id": 20864,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ThunderboltService",
+          "id": 6856,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "unsecapp",
+          "id": 12024,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "UserOOBEBroker",
+          "id": 25332,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "vmcompute",
+          "id": 10360,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "vmms",
+          "id": 4628,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "WidgetBoard",
+          "id": 8936,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "WidgetService",
+          "id": 16668,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "wininit",
+          "id": 2016,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "winlogon",
+          "id": 12140,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "wlanext",
+          "id": 7868,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "WmiPrvSE",
+          "id": 9612,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "WmiPrvSE",
+          "id": 29100,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "WMIRegistrationService",
+          "id": 6968,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "wslservice",
+          "id": 7032,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "WUDFHost",
+          "id": 2224,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "WUDFHost",
+          "id": 2372,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "WUDFHost",
+          "id": 2588,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "XboxService",
+          "id": 7056,
+          "sampledCpuSeconds": null
+        }
+      ],
+      "exclusiveMachineUseEnsured": false
+    },
+    "after": {
+      "date": "2026-12-07T13:12:02.3564983+01:00",
+      "acOnline": true,
+      "acSleepDisabled": true,
+      "screenSaverDisabled": true,
+      "browsers": [],
+      "labListeners": [],
+      "sampleMs": 790,
+      "topCpu": [
+        {
+          "name": "svchost",
+          "id": 3208,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3268,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3152,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3200,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3488,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3496,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3280,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3288,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3020,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 2496,
+          "sampledCpuSeconds": null
+        }
+      ],
+      "processes": [
+        {
+          "name": "AacAmbientLighting",
+          "id": 4092,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AcPowerNotification",
+          "id": 22440,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AdobeCollabSync",
+          "id": 14800,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AdobeCollabSync",
+          "id": 25768,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AggregatorHost",
+          "id": 10332,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "AppActions",
+          "id": 5016,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ApplicationFrameHost",
+          "id": 19604,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ArmouryCrate",
+          "id": 26400,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ArmouryCrate.Service",
+          "id": 6864,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ArmouryCrate.UserSessionHelper",
+          "id": 23348,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ArmouryCrateControlInterface",
+          "id": 6316,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ArmourySocketServer",
+          "id": 3676,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "armsvc",
+          "id": 6340,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "asus_framework",
+          "id": 13092,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "asus_framework",
+          "id": 23020,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "asus_framework",
+          "id": 26532,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ASUS_WDL_Helper",
+          "id": 9528,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AsusAppService",
+          "id": 6392,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "AsusCertService",
+          "id": 4828,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "AsusHotkey",
+          "id": 29416,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "AsusOptimization",
+          "id": 5808,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "AsusOptimizationStartupTask",
+          "id": 24084,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AsusOSD",
+          "id": 12680,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AsusPTPService",
+          "id": 6348,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ASUSSmartDisplayControl",
+          "id": 25756,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AsusSoftwareManager",
+          "id": 6356,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "AsusSoftwareManagerAgent",
+          "id": 27128,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "AsusSwitch",
+          "id": 6332,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "AsusSystemAnalysis",
+          "id": 6372,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "AsusSystemDiagnosis",
+          "id": 6364,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "BraveCrashHandler",
+          "id": 21440,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "BraveCrashHandler64",
+          "id": 21464,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ChatGPT",
+          "id": 9212,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 10532,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 11376,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 14400,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 17160,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 19536,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 22644,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 22688,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 25128,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 27468,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ChatGPT",
+          "id": 28824,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 10304,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 12428,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 13972,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 19020,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 21016,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 21184,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 22120,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 22648,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 23436,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 25212,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "cmd",
+          "id": 25968,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "codex",
+          "id": 11152,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "codex",
+          "id": 22928,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "codex-code-mode-host",
+          "id": 21116,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "codex-computer-use-swift",
+          "id": 3120,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "codex-windows-sandbox-service",
+          "id": 16232,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "conhost",
+          "id": 3476,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 3620,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 3860,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 6664,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 10008,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 10104,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 10756,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "conhost",
+          "id": 13944,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 15164,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 15560,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 17592,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 18476,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 18772,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "conhost",
+          "id": 22576,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 22596,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 24092,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 26536,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 27212,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 27840,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "conhost",
+          "id": 28924,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "CrossDeviceResume",
+          "id": 25152,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "CrossDeviceService",
+          "id": 16928,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "csrss",
+          "id": 1908,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "csrss",
+          "id": 18556,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ctfmon",
+          "id": 4228,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "dasHost",
+          "id": 4428,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "DAX3API",
+          "id": 6528,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "DAX3API",
+          "id": 28612,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "DefenderAiPlatformHost",
+          "id": 6480,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "DefenderSessionHelper",
+          "id": 18352,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "dwm",
+          "id": 22828,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "explorer",
+          "id": 22136,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "fontdrvhost",
+          "id": 2180,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "fontdrvhost",
+          "id": 15624,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "GameInputRedistService",
+          "id": 6440,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "GameSDK",
+          "id": 6472,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "gamingservices",
+          "id": 7620,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "gamingservicesnet",
+          "id": 7692,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "HidHideWatchdog",
+          "id": 6380,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "Idle",
+          "id": 0,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "Intel_PIE_Service",
+          "id": 9148,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "IntelAudioService",
+          "id": 6496,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "IntelCpHDCPSvc",
+          "id": 3464,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "IntelGraphicsSoftware.Service",
+          "id": 21744,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "IntelGraphicsSoftware.Service.Graphics",
+          "id": 11616,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ipf_helper",
+          "id": 17520,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ipf_uf",
+          "id": 6728,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ipfsvc",
+          "id": 6612,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "jhi_service",
+          "id": 6512,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "LightingService",
+          "id": 6900,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "LockApp",
+          "id": 8980,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "LsaIso",
+          "id": 988,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "lsass",
+          "id": 1320,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "Memory Compression",
+          "id": 4268,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "MicrosoftSecurityApp",
+          "id": 24076,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "MicrosoftStartFeedProvider",
+          "id": 15268,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "MpDefenderCoreService",
+          "id": 6600,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "msedgewebview2",
+          "id": 4048,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "msedgewebview2",
+          "id": 5756,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "msedgewebview2",
+          "id": 12072,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "msedgewebview2",
+          "id": 13980,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "msedgewebview2",
+          "id": 16660,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "msedgewebview2",
+          "id": 29520,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "MsMpEng",
+          "id": 6932,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "NisSrv",
+          "id": 20492,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "node",
+          "id": 2416,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 2788,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 4604,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 6576,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 11132,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 13448,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 14544,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 15612,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 16308,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 21072,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 21652,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 24732,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 25800,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 26380,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node",
+          "id": 28292,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node_repl",
+          "id": 8440,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node_repl",
+          "id": 10564,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node_repl",
+          "id": 14276,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "node_repl",
+          "id": 19300,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "nvcontainer",
+          "id": 5596,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "nvcontainer",
+          "id": 6692,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "nvcontainer",
+          "id": 23568,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "NVDisplay.Container",
+          "id": 4776,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "NVDisplay.Container",
+          "id": 9588,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "OfficeClickToRun",
+          "id": 28020,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "PhoneExperienceHost",
+          "id": 16072,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "powershell",
+          "id": 24812,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "PresentMonService",
+          "id": 18884,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "pwsh",
+          "id": 23244,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "Registry",
+          "id": 328,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ROGLiveService",
+          "id": 6880,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "RstMwService",
+          "id": 6748,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "RtkAudUService64",
+          "id": 6820,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "RtkAudUService64",
+          "id": 22060,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "RtkAudUService64",
+          "id": 29044,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "rundll32",
+          "id": 2144,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "RuntimeBroker",
+          "id": 5000,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "RuntimeBroker",
+          "id": 12924,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "RuntimeBroker",
+          "id": 18764,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "RuntimeBroker",
+          "id": 19852,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "RuntimeBroker",
+          "id": 23324,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "SearchHost",
+          "id": 25340,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "SearchIndexer",
+          "id": 23232,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "Secure System",
+          "id": 288,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "SecurityHealthService",
+          "id": 20524,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "SecurityHealthSystray",
+          "id": 22464,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "services",
+          "id": 1312,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "ShellExperienceHost",
+          "id": 19844,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ShellHost",
+          "id": 18304,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "sihost",
+          "id": 10568,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "smss",
+          "id": 1008,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "spoolsv",
+          "id": 5308,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "StartMenuExperienceHost",
+          "id": 14292,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 960,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 2148,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 2284,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 2328,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 2492,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 2496,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 2932,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 2964,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 2976,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 2996,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3008,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3020,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3152,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3200,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3208,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3268,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3280,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3288,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3488,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3496,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3504,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 3800,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4120,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4144,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4156,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4296,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4344,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4412,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4484,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4500,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4580,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4616,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4836,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4868,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4912,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4940,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 4952,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5060,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5076,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5084,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5220,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5300,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5384,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5420,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5436,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5632,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5764,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5820,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 5908,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 6168,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 6276,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 6412,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 6420,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 6464,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 6520,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 6548,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 6872,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 7024,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 7040,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 7300,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 7416,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 7808,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 8744,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 9560,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 10632,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 11324,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 12448,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 12720,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 12896,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 13340,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 13928,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 14752,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 14888,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 15944,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 16060,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 16096,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 17092,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 18308,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 22476,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 23808,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 24244,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "svchost",
+          "id": 25724,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 27172,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 27516,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 27644,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "svchost",
+          "id": 27896,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "System",
+          "id": 4,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "SystemSettings",
+          "id": 7668,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "TabTip",
+          "id": 23928,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "taskhostw",
+          "id": 18440,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "TbtP2pShortcutService",
+          "id": 6888,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "TextInputHost",
+          "id": 20864,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "ThunderboltService",
+          "id": 6856,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "unsecapp",
+          "id": 12024,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "UserOOBEBroker",
+          "id": 25332,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "vmcompute",
+          "id": 10360,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "vmms",
+          "id": 4628,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "WidgetBoard",
+          "id": 8936,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "WidgetService",
+          "id": 16668,
+          "sampledCpuSeconds": 0
+        },
+        {
+          "name": "wininit",
+          "id": 2016,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "winlogon",
+          "id": 12140,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "wlanext",
+          "id": 7868,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "WmiPrvSE",
+          "id": 9612,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "WmiPrvSE",
+          "id": 29100,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "WMIRegistrationService",
+          "id": 6968,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "wslservice",
+          "id": 7032,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "WUDFHost",
+          "id": 2224,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "WUDFHost",
+          "id": 2372,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "WUDFHost",
+          "id": 2588,
+          "sampledCpuSeconds": null
+        },
+        {
+          "name": "XboxService",
+          "id": 7056,
+          "sampledCpuSeconds": null
+        }
+      ],
+      "exclusiveMachineUseEnsured": false
+    }
+  }
+}

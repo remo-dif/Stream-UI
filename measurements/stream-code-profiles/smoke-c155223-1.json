@@ -1,0 +1,70 @@
+{
+  "original": "c155223",
+  "sha": "fdd3c1bf53ea68bb64c0f286cd8ac20e817c0fd2",
+  "repetition": 1,
+  "samplingIntervalUs": 1000,
+  "traceCategories": [
+    "devtools.timeline",
+    "disabled-by-default-devtools.timeline",
+    "blink.user_timing"
+  ],
+  "throttle": 4,
+  "scenario": {
+    "name": "stream-code",
+    "profile": "code",
+    "firstChunkMs": 200,
+    "tokensPerSecond": 60,
+    "tokensPerChunk": 4,
+    "totalTokens": 800,
+    "seed": 42,
+    "errorAfterChunks": null,
+    "abortAfterChunks": null,
+    "conversationId": "empty",
+    "typingText": "",
+    "typingIntervalMs": 100,
+    "stopAfterMs": null
+  },
+  "chromium": "159.0.8154.6",
+  "metrics": {
+    "firstTextMs": 350.69999998807907,
+    "displayedCharsPerSecond": 232.7665207209042,
+    "lastTextAfterServerMs": 1557.699951171875,
+    "longTaskCount": 66,
+    "blockingMs": 9755,
+    "framesAbove50Ms": 56,
+    "heapBytes": 11778240
+  },
+  "correctness": {
+    "passed": true,
+    "state": true,
+    "typed": "",
+    "banner": false,
+    "displayedTextMatches": true,
+    "codeMatches": true,
+    "expectedCharacters": 2896,
+    "displayedCharacters": 2896
+  },
+  "attribution": {
+    "longTaskUs": 13094466,
+    "coveredUs": 13070258,
+    "unattributedUs": 24208,
+    "selfUs": {
+      "unmapped": 634321,
+      "markdownParsing": 447117,
+      "syntaxHighlighting": 9458009,
+      "reactRendering": 1183225,
+      "styleAndLayout": 981148,
+      "garbageCollection": 185314,
+      "frameworkOrOther": 181124
+    },
+    "inclusiveUs": {
+      "unmapped": 13070258,
+      "markdownParsing": 465668,
+      "reactRendering": 11805149,
+      "syntaxHighlighting": 9764652,
+      "styleAndLayout": 981148,
+      "garbageCollection": 185314,
+      "frameworkOrOther": 199471
+    }
+  }
+}

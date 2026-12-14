@@ -43,17 +43,22 @@ export async function withLab(callback, { headed = false } = {}) {
   await once(mock, "listening");
   let app;
   let browser;
+  let readiness = "no HTTP response";
   try {
     app = next("start", ["-H", "127.0.0.1", "-p", "3001"], {
       PERF_LAB_SECRET: secret, PERF_LAB_TOKEN: token,
     });
     for (let attempt = 0; ; attempt++) {
-      if (app.exitCode !== null || attempt >= 120) throw new Error("Production frontend failed to start");
+      if (app.exitCode !== null || attempt >= 120) {
+        throw new Error("Production frontend failed to start (" + readiness + ")");
+      }
       try {
         const response = await fetch(origin + "/chat", { headers, redirect: "manual" });
         if (response.ok) break;
-      } catch {
-        // The socket may not be listening yet.
+        const location = response.headers.get("location");
+        readiness = "HTTP " + response.status + (location ? " → " + new URL(location, origin).pathname : "");
+      } catch (error) {
+        readiness = error.cause?.code ?? error.message;
       }
       await new Promise((resolve) => setTimeout(resolve, 250));
     }
@@ -179,12 +184,21 @@ export async function runScenario(browser, scenario, expectedHtml, { headers, co
     const banner = await page.getByText("Something went wrong", { exact: false }).first().isVisible();
     const typed = await input.inputValue();
     const normalize = (value) => value.replace(/\s+/g, "");
-    const expected = await page.evaluate((html) => new DOMParser().parseFromString(html, "text/html").body.textContent,
-      expectedHtml(text));
+    const { expected, codeMatches } = await page.evaluate(({ html, historyCount }) => {
+      const expected = new DOMParser().parseFromString(html, "text/html").body;
+      const actual = document.querySelectorAll(".chat-prose")[historyCount];
+      const codeBlocks = (root) => Array.from(root?.querySelectorAll('code[class*="language-"]') ?? [],
+        (block) => [block.className, block.parentElement.tagName, block.textContent,
+          Array.from(block.querySelectorAll("span"), (span) => [span.textContent, span.style.color])]);
+      return {
+        expected: expected.textContent,
+        codeMatches: JSON.stringify(codeBlocks(actual)) === JSON.stringify(codeBlocks(expected)),
+      };
+    }, { html: expectedHtml(text), historyCount });
     const displayedTextMatches = normalize(visible) === normalize(expected);
     const state = scenario.errorAfterChunks !== null ? banner
       : scenario.stopAfterMs !== null ? !banner && visible.length > 0 && finishedAt === null
-      : !banner && displayedTextMatches;
+      : !banner && displayedTextMatches && codeMatches;
     await cdp.send("HeapProfiler.collectGarbage");
     const heap = await cdp.send("Runtime.getHeapUsage");
     const withinStream = ({ startTime }) => startTime >= data.submit && startTime <= data.ended;
@@ -199,7 +213,7 @@ export async function runScenario(browser, scenario, expectedHtml, { headers, co
     return {
       correctness: {
         passed: state && typed === scenario.typingText, state, typed, banner,
-        displayedTextMatches, expectedCharacters: normalize(expected).length,
+        displayedTextMatches, codeMatches, expectedCharacters: normalize(expected).length,
         displayedCharacters: normalize(visible).length,
       },
       metrics: {
