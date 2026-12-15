@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useRef, useEffect, KeyboardEvent } from "react";
+import type { FormEvent, KeyboardEvent } from "react";
 import { Send, Square } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { MessageField } from "./MessageField";
 
 interface ChatInputProps {
   input: string;
@@ -10,30 +11,10 @@ interface ChatInputProps {
   isDisabled?: boolean;
   disabledReason?: string;
   onInputChange: (value: string) => void;
-  onSubmit: (e: React.FormEvent) => void;
+  onSubmit: (e: FormEvent) => void;
   onStop: () => void;
 }
 
-/**
- * ChatInput Component
- * 
- * A specialized multi-line textarea for sending messages to the AI.
- * It features auto-resizing, keyboard shortcuts, and state-aware buttons.
- * 
- * Key Logic:
- * 1. Auto-resize: Dynamically adjusts textarea height based on content up to a max-height.
- * 2. Keyboard Control: Supports 'Enter' to submit and 'Shift+Enter' for new lines.
- * 3. Loading/Disabled States: Toggles between 'Send' and 'Stop' buttons during generation.
- * 
- * Props:
- * @param {string} input - Current text input value.
- * @param {boolean} isLoading - Whether the AI is currently generating a response.
- * @param {boolean} isDisabled - Whether the input should be globally disabled (e.g., quota exceeded).
- * @param {string} disabledReason - Optional text to show when the input is disabled.
- * @param {(value: string) => void} onInputChange - Callback for text changes.
- * @param {(e: React.FormEvent) => void} onSubmit - Callback for form submission.
- * @param {() => void} onStop - Callback to stop the current generation.
- */
 export function ChatInput({
   input,
   isLoading,
@@ -43,23 +24,12 @@ export function ChatInput({
   onSubmit,
   onStop,
 }: ChatInputProps) {
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const inputId = useId();
-  const hintId = useId();
+  const canSend = !isDisabled && input.trim().length > 0;
 
-  // Auto-resize textarea height based on content
-  useEffect(() => {
-    const ta = textareaRef.current;
-    if (!ta) return;
-    ta.style.height = "auto";
-    ta.style.height = `${Math.min(ta.scrollHeight, 180)}px`;
-  }, [input]);
-
-  // Handle submission on Enter (without Shift)
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
-      if (!isLoading && input.trim() && !isDisabled) {
+      if (!isLoading && canSend) {
         e.currentTarget.form?.requestSubmit();
       }
     }
@@ -74,32 +44,12 @@ export function ChatInput({
       )}
 
       <form onSubmit={onSubmit} className="relative">
-        <label htmlFor={inputId} className="mb-1.5 block text-sm font-medium">
-          Message
-        </label>
-        <div
-          className={cn(
-            "flex items-end gap-2 rounded-2xl border bg-card px-3 py-2 shadow-sm transition-colors",
-            isDisabled
-              ? "border-border opacity-60"
-              : "border-border focus-within:border-primary/50 focus-within:shadow-md focus-within:shadow-primary/5",
-          )}
-        >
-          {/* Textarea */}
-          <textarea
-            id={inputId}
-            aria-describedby={hintId}
-            ref={textareaRef}
-            value={input}
-            onChange={(e) => onInputChange(e.target.value)}
-            onKeyDown={handleKeyDown}
-            disabled={isDisabled}
-            rows={1}
-            className="flex-1 resize-none bg-transparent text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none min-h-[36px] max-h-[180px] py-2 leading-relaxed"
-          />
-
-          {/* Send / Stop */}
-          {isLoading ? (
+        <MessageField
+          value={input}
+          disabled={isDisabled}
+          onChange={onInputChange}
+          onKeyDown={handleKeyDown}
+          action={isLoading ? (
             <button
               type="button"
               onClick={onStop}
@@ -112,10 +62,10 @@ export function ChatInput({
           ) : (
             <button
               type="submit"
-              disabled={!input.trim() || isDisabled}
+              disabled={!canSend}
               className={cn(
                 "p-2 rounded-xl transition-all mb-0.5 shrink-0",
-                input.trim() && !isDisabled
+                canSend
                   ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm"
                   : "bg-muted text-muted-foreground cursor-not-allowed",
               )}
@@ -125,17 +75,7 @@ export function ChatInput({
               <Send className="w-4 h-4" />
             </button>
           )}
-        </div>
-
-        {/* Hint */}
-        <div className="flex items-center justify-between mt-1.5 px-1">
-          <p id={hintId} className="text-xs text-muted-foreground">
-            Enter to send, Shift+Enter for a new line.
-          </p>
-          <span className="shrink-0 pl-2 text-xs text-muted-foreground">
-            {input.length > 0 && `${input.length} chars`}
-          </span>
-        </div>
+        />
       </form>
     </div>
   );

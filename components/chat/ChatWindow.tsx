@@ -1,12 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useCallback, useMemo, useState } from "react";
+import { useEffect, useCallback, useMemo, useState } from "react";
 import { useChat } from "@ai-sdk/react";
 import { toast } from "sonner";
-import { MessageSquare } from "lucide-react";
-import { ChatMessage } from "./ChatMessage";
 import { ChatInput } from "./ChatInput";
-import { TypingIndicator } from "./TypingIndicator";
+import { ChatMessageList } from "./ChatMessageList";
 import { ChatErrorBanner } from "./ChatErrorBanner";
 import { useChatInput } from "@/hooks/useChatInput";
 import { chatApi } from "@/lib/api";
@@ -15,7 +13,6 @@ import { useAuthStore } from "@/lib/store";
 import type { TokenUsageMetadata } from "@/types";
 
 const CHAT_UPDATE_INTERVAL_MS = 50;
-const FOLLOW_SCROLL_THRESHOLD_PX = 64;
 
 interface ChatWindowProps {
   conversationId: string;
@@ -47,8 +44,6 @@ export function ChatWindow({
 }: ChatWindowProps) {
   void initialTitle;
   const { token } = useAuthStore();
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const followScroll = useRef(true);
   const [tokenUsage, setTokenUsage] = useState<TokenUsageMetadata | null>(null);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
   const [isHistoryLoading, setIsHistoryLoading] = useState(true);
@@ -127,18 +122,6 @@ export function ChatWindow({
       sendMessage({ text });
     }, isLoading);
 
-  useEffect(() => {
-    followScroll.current = true;
-  }, [conversationId]);
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      const el = scrollRef.current;
-      if (el && followScroll.current) el.scrollTo({ top: el.scrollHeight, behavior: "instant" });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [conversationId, messages, isLoading, isHistoryLoading]);
-
   // Auto-generate conversation title from the first user message if no title exists
   useEffect(() => {
     if (messages.length === 1 && messages[0].role === "user" && onTitleChange) {
@@ -156,50 +139,22 @@ export function ChatWindow({
     regenerate();
   }, [regenerate, clearError]);
 
-  const isEmpty = messages.length === 0;
 
   return (
     <div className="flex flex-col h-full">
       {/* ── Messages area ───────────────────────────────────────────────── */}
-      <div
-        ref={scrollRef}
-        className="flex-1 overflow-y-auto py-4"
-        onScroll={(event) => {
-          const el = event.currentTarget;
-          followScroll.current = el.scrollHeight - el.scrollTop - el.clientHeight <= FOLLOW_SCROLL_THRESHOLD_PX;
+      <ChatMessageList
+        conversationId={conversationId}
+        messages={messages}
+        isHistoryLoading={isHistoryLoading}
+        status={status}
+        tokenUsage={tokenUsage}
+        onSuggestion={(text) => {
+          clearError();
+          sendMessage({ text });
         }}
-      >
-        {isHistoryLoading ? (
-          <div className="flex items-center justify-center h-full min-h-[40vh] text-sm text-muted-foreground">
-            Loading conversation...
-          </div>
-        ) : isEmpty ? (
-          <EmptyState
-            onSuggestion={(text) => {
-              clearError();
-              sendMessage({ text });
-            }}
-          />
-        ) : (
-          <div className="mx-auto max-w-3xl px-4 sm:px-6">
-            {messages.map((msg, i) => (
-              <ChatMessage
-                key={msg.id}
-                message={msg}
-                isLast={i === messages.length - 1}
-                isStreaming={isStreaming && i === messages.length - 1}
-                tokenUsage={i === messages.length - 1 ? tokenUsage : null}
-                onRegenerate={
-                  msg.role === "assistant" ? handleRegenerate : undefined
-                }
-              />
-            ))}
-
-            {/* Typing indicator: request in-flight but no token yet */}
-            {isSubmitted && <TypingIndicator />}
-          </div>
-        )}
-      </div>
+        onRegenerate={handleRegenerate}
+      />
 
       {/* ── Error banner ────────────────────────────────────────────────── */}
       <ChatErrorBanner
@@ -223,44 +178,6 @@ export function ChatWindow({
           onSubmit={handleSubmit}
           onStop={stop}
         />
-      </div>
-    </div>
-  );
-}
-
-// ─── Empty state with suggestions ────────────────────────────────────────────
-
-function EmptyState({ onSuggestion }: { onSuggestion: (text: string) => void }) {
-  const suggestions = [
-    "Summarize the key benefits of microservices architecture",
-    "Write a TypeScript function to debounce API calls",
-    "Explain the difference between SSE and WebSockets",
-    "Help me design a Redis caching strategy for a NestJS app",
-  ];
-
-  return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center px-6 text-center">
-      <span className="mb-4 rounded-full border border-border bg-background/80 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-        Start here
-      </span>
-      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-[1.4rem] bg-primary/10">
-        <MessageSquare className="h-7 w-7 text-primary" />
-      </div>
-      <h2 className="mb-2 text-2xl font-semibold">How can I help you?</h2>
-      <p className="mb-8 max-w-lg text-sm leading-7 text-muted-foreground sm:text-base">
-        Start with a prompt or choose one of these suggestions to see the
-        streaming workflow in action.
-      </p>
-      <div className="grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2">
-        {suggestions.map((s) => (
-          <button
-            key={s}
-            onClick={() => onSuggestion(s)}
-            className="surface-muted p-4 text-left text-sm leading-6 text-muted-foreground transition-all duration-150 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-accent/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            {s}
-          </button>
-        ))}
       </div>
     </div>
   );
